@@ -1,0 +1,12 @@
+{
+  "name": "video-sistemas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "node render.mjs --serve",
+    "render": "node render.mjs --video crm && node render.mjs --video crm --formato vertical && node render.mjs --video tienda && node render.mjs --video tienda --formato vertical"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}

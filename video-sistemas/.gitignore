@@ -1,0 +1,4 @@
+node_modules/
+out/frames*/
+out/stills/
+out/sin-audio-*.mp4
