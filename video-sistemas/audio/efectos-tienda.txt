@@ -19,5 +19,5 @@ whoosh      -16  20.6
 switch      -8   21.4
 whoosh      -14  24.6
 mouse-click -16  25.6 25.72 25.84 25.96 26.08
-whoosh      -14  27.8 30.3
-ding        -13  31.1
+whoosh      -14  27.8 32.2
+ding        -13  33.0

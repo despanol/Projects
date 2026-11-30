@@ -5,8 +5,8 @@ import {
   pantallaEnMastil, kpi, trayecto, prog, easeOut, easeOutBack, clamp01, lerp, fmt, azar, C, SANS, MONO, iniciar,
 } from './motor.js';
 
-const DURATION = 33;
-const T = { fichas: 4.6, embudo: 8.8, auto: 13.6, panel: 18.2, flow: 22.4, tags: 23.4, end: 25.6, brand: 28.1 };
+const DURATION = 35;
+const T = { fichas: 4.6, embudo: 8.8, auto: 13.6, panel: 18.2, flow: 22.4, tags: 23.4, end: 25.6, brand: 30.0 };
 base(0, 1.0);
 
 // ---------- fichas de clientes ----------

@@ -4,8 +4,8 @@ Dos animaciones 3D de montaje, pieza por pieza, para promocionar sistemas a medi
 
 | Corto | Duración | Pasos | Archivos |
 |---|---|---|---|
-| CRM | 33 s | Fichas de clientes · Embudo de ventas · Respuesta automática · Panel comercial | `out/corto-crm.mp4`, `out/corto-crm-vertical.mp4` |
-| Tienda online | 35 s | Catálogo · Carrito · Pago con Mercado Pago · Stock automático · Panel de pedidos | `out/corto-tienda-online.mp4`, `out/corto-tienda-online-vertical.mp4` |
+| CRM | 35 s | Fichas de clientes · Embudo de ventas · Respuesta automática · Panel comercial | `out/corto-crm.mp4`, `out/corto-crm-vertical.mp4` |
+| Tienda online | 37 s | Catálogo · Carrito · Pago con Mercado Pago · Stock automático · Panel de pedidos | `out/corto-tienda-online.mp4`, `out/corto-tienda-online-vertical.mp4` |
 
 Los dos cierran con la marca: Software · Data · Automation, David Español, davidespanol.com.
 

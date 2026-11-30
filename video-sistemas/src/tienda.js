@@ -5,8 +5,8 @@ import {
   pantallaEnMastil, kpi, prog, easeOut, easeInOut, easeOutBack, clamp01, lerp, fmt, pesos, azar, C, SANS, MONO, EMOJI, iniciar, VERT,
 } from './motor.js';
 
-const DURATION = 35;
-const T = { catalogo: 4.6, carrito: 9.0, pago: 12.8, stock: 17.0, panel: 20.6, flow: 24.6, tags: 25.6, end: 27.8, brand: 30.3 };
+const DURATION = 37;
+const T = { catalogo: 4.6, carrito: 9.0, pago: 12.8, stock: 17.0, panel: 20.6, flow: 24.6, tags: 25.6, end: 27.8, brand: 32.2 };
 base(0, 1.0);
 
 const PRODUCTOS = [ // [emoji, nombre, precio, stock, color de fondo]
