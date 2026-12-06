@@ -9,8 +9,9 @@ Dos animaciones 3D de montaje, pieza por pieza, para promocionar sistemas a medi
 | Del Excel al sistema (vertical) | 34 s | Semana 1 a 4: cómo trabajás hoy · Un solo lugar · Adiós planillas · Andando | `out/corto-excel-a-sistema-vertical.mp4` |
 | ¿Cuánto te cuesta no medir? (vertical) | 38 s | Juntamos tus datos · Los ordenamos · Las fugas · 3 decisiones | `out/corto-cuanto-cuesta-no-medir-vertical.mp4` |
 | El vendedor que nunca duerme (vertical) | 34 s | 2:14 Responde · 2:15 Califica · 2:17 Agenda · 8:00 Todo en el CRM | `out/corto-vendedor-nocturno-vertical.mp4` |
+| Dejá de guardar cursos · curso próximamente (vertical) | 36 s | Un solo camino · Proyecto real · Clases cortas · Te lo llevás armado | `out/corto-curso-proximamente-vertical.mp4` |
 
-Además está programado, sin video final aprobado: `curso` (curso, próximamente). En estos cortos nuevos todos los datos son de ejemplo.
+En estos cortos nuevos todos los datos son de ejemplo (el 147 del gancho del curso es ilustrativo).
 
 Los dos cierran con la marca: Software · Data · Automation, David Español, davidespanol.com.
 

@@ -1,12 +1,12 @@
-// Corto · Curso (próximamente): de los apuntes a un sistema propio funcionando.
+// Corto · Curso (próximamente): dejá de guardar cursos, llevate tu sistema armado de punta a punta.
 // Clases, proyecto y tablero son de ejemplo: el curso todavía no tiene temario, fecha ni precio publicados.
 import {
   THREE, RoundedBoxGeometry, scene, std, glow, mesh, addPart, updaters, alCargar, canvasTex, rrect, base, lineaFlujo,
   pantallaEnMastil, kpi, prog, easeOut, easeOutBack, clamp01, lerp, fmt, azar, C, SANS, MONO, VERT, iniciar,
 } from './motor.js';
 
-const DURATION = 34;
-const T = { plan: 4.6, clases: 9.0, piezas: 13.6, panel: 18.2, flow: 22.4, tags: 23.4, end: 25.4, brand: 29.8 };
+const DURATION = 36;
+const T = { prob: 4.4, camino: 8.6, plan: 12.6, clases: 16.6, piezas: 20.6, panel: 21.2, flow: 24.6, tags: 25.4, end: 26.8, brand: 30.8 };
 base(0, 1.0);
 
 // Sello «PRÓXIMAMENTE» fijo durante todo el corto
@@ -17,35 +17,126 @@ base(0, 1.0);
 }
 
 // Avance del proyecto: 0 → 100 % a medida que se suman las partes
-const AVANCE = [[T.plan + 1.4, 0], [T.clases + 1.0, 25], [T.piezas + 1.0, 50], [T.panel + 1.0, 75], [T.panel + 2.6, 100]];
+const AVANCE = [[T.plan + 1.4, 0], [T.plan + 2.6, 25], [T.clases + 2.2, 50], [T.piezas + 2.0, 75], [T.panel + 2.6, 100]];
 const avance = (t) => {
   let v = 0;
   for (let i = 1; i < AVANCE.length; i++) v = lerp(v, AVANCE[i][1], easeOut(prog(t, AVANCE[i][0] - 0.9, 0.9)));
   return v;
 };
 
-// ---------- gancho: pila de apuntes que crece y después se va ----------
+// ---------- problema: lo guardado «para después» (texto) ----------
 {
-  const rnd = azar(11), N = 16, mat = std(0xf1f5f9, { roughness: 0.9 }), lin = std(0x93a4c4, { roughness: 0.9 });
-  const pila = new THREE.Group(); pila.position.set(-1.2, 0.4, 0.5); scene.add(pila);
-  const hojas = Array.from({ length: N }, (_, i) => {
-    const h = new THREE.Group();
-    h.add(mesh(new THREE.BoxGeometry(1.5, 0.03, 1.95), mat));
-    for (let j = 0; j < 5; j++) { const l = new THREE.Mesh(new THREE.BoxGeometry(1.1 - (j % 2) * 0.3, 0.002, 0.05), lin); l.position.set(-0.1, 0.017, -0.7 + j * 0.3); h.add(l); }
-    h.rotation.y = (rnd() - 0.5) * 0.6; h.userData = { y: 0.03 + i * 0.045, t: 0.3 + i * 0.2, dx: (rnd() - 0.5) * 0.25, dz: (rnd() - 0.5) * 0.25 };
-    pila.add(h); return h;
+  const LIN = [['Ver más tarde.', 4.6], ['Reels guardados.', 5.3], ['PDFs en Descargas.', 6.0], ['Y tu sistema, sin armar.', 6.9]];
+  const box = document.createElement('div');
+  box.style.cssText = `position:absolute;left:70px;right:70px;top:${VERT ? 270 : 90}px;text-align:center;pointer-events:none`;
+  const els = LIN.map(([txt], i) => {
+    const el = document.createElement('div'); el.textContent = txt; const ult = i === LIN.length - 1;
+    el.style.cssText = `opacity:0;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:${ult ? (VERT ? 34 : 18) : 0}px;`
+      + `font-size:${VERT ? 76 : 54}px;color:${ult ? '#5eead4' : '#f1f5ff'}`;
+    box.appendChild(el); return el;
   });
-  updaters.push((t) => {
-    hojas.forEach((h) => {
-      const k = easeOut(prog(t, h.userData.t, 0.45));
-      h.visible = k > 0; h.position.set(h.userData.dx, h.userData.y + (1 - k) * 3, h.userData.dz);
+  document.getElementById('stage').appendChild(box);
+  updaters.push((t) => els.forEach((el, i) => {
+    const k = prog(t, LIN[i][1], 0.45);
+    el.style.opacity = Math.min(k, 1 - prog(t, T.camino - 0.45, 0.4));
+    el.style.transform = `translateY(${(1 - easeOut(k)) * 22}px)`;
+  }));
+}
+
+// ---------- tres pilas: videos, reels y PDFs ----------
+const PILAS = [];
+{
+  const r = azar(31);
+  const miniatura = (i) => { // video horizontal con botón de play
+    const s = canvasTex(320, 180);
+    alCargar.push(() => {
+      const { ctx } = s, g = ctx.createLinearGradient(0, 0, 320, 180);
+      g.addColorStop(0, ['#334155', '#1e3a8a', '#3f3f46', '#14532d'][i % 4]); g.addColorStop(1, '#0f172a');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 320, 180);
+      ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.moveTo(138, 62); ctx.lineTo(138, 118); ctx.lineTo(186, 90); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,.7)'; rrect(ctx, 246, 146, 64, 24, 5); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = `600 16px ${MONO}`; ctx.fillText(`${1 + (i * 7) % 4}:${String(10 + (i * 13) % 49).padStart(2, '0')}:00`, 250, 164);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(0, 175, 30 + (i * 23) % 60, 5);
+      s.tex.needsUpdate = true;
     });
-    const fuera = easeOut(prog(t, T.plan - 0.6, 0.9));
-    pila.position.x = -1.2 - fuera * 10; pila.visible = fuera < 1;
+    return { s, w: 1.28, d: 0.72 };
+  };
+  const reel = (i) => { // reel vertical con marcador de guardado
+    const s = canvasTex(180, 320);
+    alCargar.push(() => {
+      const { ctx } = s, g = ctx.createLinearGradient(0, 0, 180, 320);
+      g.addColorStop(0, ['#db2777', '#7c3aed', '#ea580c', '#0891b2'][i % 4]); g.addColorStop(1, '#1e1b4b');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 180, 320);
+      ctx.fillStyle = 'rgba(255,255,255,.85)'; rrect(ctx, 20, 230, 120, 14, 7); ctx.fill(); rrect(ctx, 20, 254, 80, 14, 7); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(140, 20); ctx.lineTo(164, 20); ctx.lineTo(164, 56); ctx.lineTo(152, 46); ctx.lineTo(140, 56); ctx.fill();
+      s.tex.needsUpdate = true;
+    });
+    return { s, w: 0.56, d: 1.0 };
+  };
+  const pdf = (i) => { // archivo PDF
+    const s = canvasTex(240, 320);
+    alCargar.push(() => {
+      const { ctx } = s; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 240, 320);
+      ctx.fillStyle = '#dc2626'; rrect(ctx, 20, 20, 84, 40, 6); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = `700 26px ${SANS}`; ctx.fillText('PDF', 34, 50);
+      ctx.fillStyle = '#cbd5e1'; for (let y = 90; y < 300; y += 26) ctx.fillRect(20, y, 120 + ((i * 37 + y) % 80), 9);
+      s.tex.needsUpdate = true;
+    });
+    return { s, w: 0.75, d: 1.0 };
+  };
+  const GRUPOS = [[miniatura, -1.75, 0.5], [reel, 0, 0.5], [pdf, 1.65, 0.5]];
+  GRUPOS.forEach(([hacer, cx, cz], gi) => {
+    const N = 9;
+    for (let i = 0; i < N; i++) {
+      const { s, w, d } = hacer(i + gi * 3);
+      const g = new THREE.Group();
+      g.add(mesh(new THREE.BoxGeometry(w, 0.025, d), std(0xffffff, { roughness: 0.85 })));
+      const f = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: s.tex, toneMapped: false }));
+      f.rotation.x = -Math.PI / 2; f.position.y = 0.014; g.add(f);
+      scene.add(g);
+      const p = [cx + (r() - 0.5) * 0.5, 0.43 + i * 0.05, cz + (r() - 0.5) * 0.5], ry = (r() - 0.5) * 0.9;
+      const tIn = 0.3 + gi * 0.25 + i * 0.42, huye = T.camino + 0.1 + gi * 0.12, dir = cx === 0 ? 0 : Math.sign(cx);
+      updaters.push((t) => {
+        const k = easeOut(prog(t, tIn, 0.45)), q = easeOut(prog(t, huye, 0.9));
+        g.visible = k > 0 && q < 1;
+        g.position.set(p[0] + dir * q * 9, p[1] + (1 - k) * 1.4 + q * (dir === 0 ? 6 : 1), p[2] - (dir === 0 ? q * 3 : 0));
+        g.rotation.y = ry + q * dir * 1.5;
+      });
+    }
+    PILAS.push([cx, cz]);
   });
 }
 
-// ---------- 01 · proyecto real ----------
+// ---------- 01 · un solo camino ----------
+const CAMINO = { z: 1.15, x0: -5.0, x1: 5.0 };
+{
+  const N = 20, tiles = [];
+  for (let i = 0; i < N; i++) {
+    const m = mesh(new THREE.BoxGeometry(0.38, 0.03, 0.26), glow(C.teal, 1.2), false);
+    m.position.set(lerp(CAMINO.x0, CAMINO.x1 - 0.6, i / (N - 1)), 0.415, CAMINO.z); scene.add(m); tiles.push(m);
+  }
+  const punto = mesh(new THREE.SphereGeometry(0.13, 20, 14), glow(0x99f6e4, 2.4), false); scene.add(punto);
+  // meta: banderín «sistema armado»
+  const meta = new THREE.Group();
+  const asta = mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.5, 12), std(0x8fa3c8, { metalness: 0.8 })); asta.position.y = 0.75;
+  const s = canvasTex(300, 150);
+  alCargar.push(() => {
+    const { ctx } = s; ctx.fillStyle = '#2dd4bf'; ctx.fillRect(0, 0, 300, 150);
+    ctx.fillStyle = '#04201c'; ctx.font = `700 38px ${SANS}`; ctx.fillText('Sistema', 24, 64); ctx.fillText('armado ✓', 24, 116);
+    s.tex.needsUpdate = true;
+  });
+  const band = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.45), new THREE.MeshBasicMaterial({ map: s.tex, toneMapped: false, side: THREE.DoubleSide }));
+  band.position.set(0.47, 1.25, 0);
+  meta.add(asta, band); meta.position.set(CAMINO.x1, 0.4, CAMINO.z); meta.rotation.y = -Math.PI / 2.4;
+  addPart(meta, { t0: T.camino + 1.6, from: [0, 4, 0], ringR: 0.7 });
+  updaters.push((t) => {
+    tiles.forEach((m, i) => { const k = prog(t, T.camino + 0.6 + i * 0.05, 0.3); m.visible = k > 0; m.scale.set(1, 1, Math.max(0.01, easeOutBack(k))); });
+    const u = ((t - (T.camino + 1.8)) * 0.25) % 1;
+    punto.visible = t > T.camino + 1.8; punto.position.set(lerp(CAMINO.x0, CAMINO.x1, u), 0.55, CAMINO.z);
+  });
+}
+
+// ---------- 02 · proyecto real ----------
 const PLAN = { x: -3.1, z: -1.0, w: 4.6, d: 3.4, top: 0.52 };
 {
   const plate = mesh(new RoundedBoxGeometry(PLAN.w, 0.08, PLAN.d, 3, 0.03), std(0x1b2747, { metalness: 0.4, roughness: 0.45 }));
@@ -76,7 +167,7 @@ const PLAN = { x: -3.1, z: -1.0, w: 4.6, d: 3.4, top: 0.52 };
   });
 }
 
-// ---------- 02 · clases cortas ----------
+// ---------- 03 · clases cortas ----------
 const CLASES = ['Tu caso', 'Base de datos', 'Formularios', 'Automatización', 'Tablero', 'Puesta en marcha'];
 const cardX = (i) => -1.45 + (i % 3) * 1.75, cardZ = (i) => 1.95 + Math.floor(i / 3) * 1.12, CARD_Z = 2.5;
 CLASES.forEach((nombre, i) => {
@@ -108,7 +199,7 @@ CLASES.forEach((nombre, i) => {
   addPart(g, { t0: T.clases + 0.5 + i * 0.32, dur: 0.8, from: [0, 3.5, -1.5], spin: 0.6 });
 });
 
-// ---------- 03 · datos, automatización y tablero ----------
+// ---------- 04 · te lo llevás armado: datos, automatización y tablero ----------
 const PZ = { z: -0.9, xs: [0.7, 2.55, 4.4] };
 function rotulo(texto, x, z, t0) {
   const s = canvasTex(440, 110);
@@ -163,7 +254,7 @@ function rotulo(texto, x, z, t0) {
 lineaFlujo([PZ.xs[0] + 0.65, PZ.z], [PZ.xs[1] - 0.65, PZ.z], T.piezas + 2.0);
 lineaFlujo([PZ.xs[1] + 0.65, PZ.z], [PZ.xs[2] - 0.55, PZ.z], T.piezas + 2.2);
 
-// ---------- 04 · tu sistema funcionando ----------
+// ---------- 04 · y el tablero encendido ----------
 const MX = 2.5;
 pantallaEnMastil({
   x: MX, z: -3.05, t0: T.panel,
@@ -195,39 +286,39 @@ pantallaEnMastil({
 });
 
 // ---------- todo conectado ----------
-lineaFlujo([PLAN.x + PLAN.w / 2, 0.4], [cardX(0) - 0.8, cardZ(0)], T.flow);
+lineaFlujo([PLAN.x + 0.6, PLAN.z + PLAN.d / 2 + 0.1], [PLAN.x + 0.6, CAMINO.z - 0.25], T.flow);
 lineaFlujo([PLAN.x + PLAN.w / 2 + 0.1, -1.0], [PZ.xs[0] - 0.7, PZ.z], T.flow + 0.1);
 lineaFlujo([PZ.xs[2], PZ.z - 0.6], [MX + 1.2, -2.6], T.flow + 0.2);
 
 iniciar({
   DURATION, T,
-  gancho: { l1: 'Horas de teoría… y al final, nada funcionando.', l2: '¿Y si el sistema lo armás vos?', nota: 'Curso · próximamente', t0: 0.4, t2: 2.0, t1: 4.4 },
-  cierre: { lema: 'Terminás con algo funcionando, no con apuntes.', servicios: ['Proyecto real', 'Clases cortas', 'Datos y automatización', 'Tu sistema andando'],
+  gancho: { num: 147, l1: 'videos, reels y PDFs guardados «para después»', l2: '¿Cuántos terminaste?', nota: 'Curso · próximamente', t0: 0.4, t2: 2.3, t1: 4.2 },
+  cierre: { lema: 'Dejá de guardar cursos. Llevate tu sistema armado.', servicios: ['Un solo camino', 'Proyecto real', 'Clases cortas', 'Tu sistema armado'],
     cta: 'Próximamente · Comentá CURSO y te aviso primero' },
   STEPS: [
-    { start: T.plan, t0: 5.6, t1: 8.7, title: 'Un proyecto real', sub: 'De punta a punta: arrancás con un caso de negocio y lo llevás hasta el final.',
+    { start: T.camino, t0: 9.4, t1: 12.3, title: 'Un solo camino', sub: 'Dejás de saltar de tutorial en tutorial.',
+      x: 110, y: 128, w: 700, noLeader: true, tag: [CAMINO.x1, 2.2, CAMINO.z], tagText: 'Un solo camino' },
+    { start: T.plan, t0: 13.4, t1: 16.3, title: 'Un proyecto real', sub: 'Lo armás mientras aprendés, de punta a punta.',
       x: 110, y: 128, w: 700, noLeader: true, tag: [PLAN.x, 1.0, PLAN.z - 1.4], tagText: 'Proyecto real' },
-    { start: T.clases, t0: 10.0, t1: 13.3, title: 'Clases cortas', sub: 'Una cosa por vez. Cada clase suma una parte del sistema.',
-      x: 110, y: 128, w: 700, noLeader: true, tag: [0.3, 1.0, 1.4], tagText: 'Clases cortas' },
-    { start: T.piezas, t0: 14.6, t1: 17.9, title: 'Datos, automatización y tablero', sub: 'Las tres piezas de cualquier sistema, conectadas entre sí.',
-      x: 110, y: 128, w: 760, noLeader: true, tag: [PZ.xs[1], 2.0, PZ.z], tagText: 'Datos y automatización' },
-    { start: T.panel, t0: 19.0, t1: 22.2, title: 'Tu sistema funcionando', sub: 'Al final no tenés apuntes: tenés algo que anda.',
-      x: 110, y: 128, w: 700, noLeader: true, tag: [MX, 6.4, -3.05], tagText: 'Tu sistema' },
+    { start: T.clases, t0: 17.4, t1: 20.3, title: 'Clases cortas', sub: 'Una cosa por vez, siempre sobre tu sistema.',
+      x: 110, y: 128, w: 700, noLeader: true, tag: [0.3, 1.0, 3.6], tagText: 'Clases cortas' },
+    { start: T.piezas, t0: 21.4, t1: 24.3, title: 'Te lo llevás armado', sub: 'Datos, automatización y tablero, funcionando.',
+      x: 110, y: 128, w: 700, noLeader: true, tag: [MX, 6.4, -3.05], tagText: 'Tu sistema armado' },
   ],
   CAM_H: [
-    [0.0, -1.2, 1.0, 0.5, 9.5, 20, 38], [4.4, -1.2, 1.0, 0.5, 9.0, 14, 38],
-    [5.6, PLAN.x, 0.4, PLAN.z, 8.0, 8, 58], [8.6, PLAN.x, 0.4, PLAN.z, 7.7, 14, 58],
-    [9.8, 0.3, 0.4, CARD_Z, 7.6, 0, 50], [13.2, 0.3, 0.4, CARD_Z, 7.3, 6, 50],
-    [14.4, PZ.xs[1], 0.9, PZ.z, 7.6, -10, 26], [17.8, PZ.xs[1], 0.9, PZ.z, 7.2, -4, 26],
-    [19.0, MX, 4.6, -3.0, 12.4, 4, 8], [22.2, MX, 4.6, -3.0, 12.0, 0, 8],
-    [23.6, 0.2, 2.3, -0.4, 19.5, 26, 22], [DURATION, 0.2, 2.3, -0.4, 18.6, 44, 22],
+    [0.0, 0, 1.0, 0.6, 11, 14, 36], [8.4, 0, 1.0, 0.6, 10, 4, 36],
+    [9.2, 0, 0.4, CAMINO.z, 11, -18, 30], [12.2, 0, 0.4, CAMINO.z, 10.4, -10, 30],
+    [13.2, PLAN.x, 0.4, PLAN.z, 8.0, 8, 58], [16.2, PLAN.x, 0.4, PLAN.z, 7.7, 14, 58],
+    [17.2, 0.3, 0.4, CARD_Z, 7.6, 0, 50], [20.2, 0.3, 0.4, CARD_Z, 7.3, 6, 50],
+    [21.2, 2.5, 2.6, -2.0, 13.5, 2, 14], [24.2, 2.5, 2.6, -2.0, 13.0, -4, 14],
+    [25.4, 0.2, 2.3, -0.4, 19.5, 26, 22], [DURATION, 0.2, 2.3, -0.4, 18.6, 44, 22],
   ],
   CAM_V: [
-    [0.0, -1.2, 2.6, 0.5, 11, 20, 44], [4.4, -1.2, 2.5, 0.5, 10.2, 14, 44],
-    [5.6, PLAN.x, 2.6, PLAN.z, 12.5, 8, 58], [8.6, PLAN.x, 2.6, PLAN.z, 12.0, 14, 58],
-    [9.8, 0.3, 1.4, CARD_Z - 0.9, 14.0, 0, 62], [13.2, 0.3, 1.4, CARD_Z - 0.9, 13.4, 4, 62],
-    [14.4, PZ.xs[1], 2.4, PZ.z + 0.4, 14.0, -8, 32], [17.8, PZ.xs[1], 2.4, PZ.z + 0.4, 13.5, -2, 32],
-    [19.0, MX, 4.9, -3.0, 16.0, 5, 8], [22.2, MX, 4.9, -3.0, 15.5, 1, 8],
-    [23.6, 0, 3.2, -0.4, 34, 12, 22], [DURATION, 0, 3.2, -0.4, 33, 28, 22],
+    [0.0, 0, 2.2, 0.5, 10.5, 12, 44], [8.4, 0, 2.0, 0.5, 9.6, 4, 44],
+    [9.2, 0.4, 2.0, CAMINO.z, 13.5, -66, 26], [12.2, 0.4, 2.0, CAMINO.z, 12.8, -74, 26],
+    [13.2, PLAN.x, 2.6, PLAN.z, 12.5, 8, 58], [16.2, PLAN.x, 2.6, PLAN.z, 12.0, 14, 58],
+    [17.2, 0.3, 1.4, CARD_Z - 0.9, 14.0, 0, 62], [20.2, 0.3, 1.4, CARD_Z - 0.9, 13.4, 4, 62],
+    [21.2, 2.5, 3.8, -2.0, 18.0, 4, 16], [24.2, 2.5, 3.8, -2.0, 17.2, -2, 16],
+    [25.4, 0, 3.2, -0.4, 34, 12, 22], [DURATION, 0, 3.2, -0.4, 33, 28, 22],
   ],
 });

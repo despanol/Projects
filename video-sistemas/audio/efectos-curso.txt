@@ -1,20 +1,23 @@
 # archivo   volumen_dB   segundos (siguen la línea de tiempo T de src/curso.js)
 whoosh      -14  0.0
-page-turn   -18  0.3 0.7 1.1 1.5 1.9 2.3 2.7 3.1
-ding        -24  2.0
-whoosh      -15  4.0 4.6
-switch      -10  5.6
-switch      -11  6.0 10.0 14.6 19.2
-whoosh      -16  9.0
-mouse-click -15  9.5 9.82 10.14 10.46 10.78 11.1
-whoosh      -16  13.6
-switch      -9   13.8 14.3 14.8
-ding        -18  15.6
-whoosh      -16  18.2
-switch      -8   19.0
-ding        -16  20.8
-mouse-click -14  19.8 20.02 20.24 20.46 20.68 20.9
-whoosh      -14  22.4
-mouse-click -16  23.4 23.52 23.64 23.76
-whoosh      -14  25.4 29.8
-ding        -13  30.6
+page-turn   -19  0.3 0.72 1.14 1.56 1.98 2.4 2.82 3.24 3.66
+ding        -18  2.3
+switch      -12  4.6 5.3 6.0
+ding        -16  6.9
+whoosh      -13  8.7
+switch      -12  9.2 9.6 10.0
+ding        -16  10.4
+whoosh      -16  12.6
+switch      -10  13.0
+ding        -18  14.0
+whoosh      -16  16.6
+mouse-click -15  17.1 17.42 17.74 18.06 18.38 18.7
+whoosh      -16  20.6
+switch      -9   20.8 21.3 21.8
+switch      -8   21.9
+ding        -16  23.4
+mouse-click -14  22.8 23.02 23.24 23.46 23.68 23.9
+whoosh      -14  24.6
+mouse-click -16  25.4 25.52 25.64 25.76
+whoosh      -14  26.8 30.8
+ding        -13  31.6
