@@ -21,7 +21,7 @@ base(0, 1.0);
 const hora = (t) => (t < T.calif ? '02:14' : t < T.agenda ? '02:15' : t < T.crm + 0.4 ? '02:17' : '08:00');
 
 // ---------- reloj ----------
-const RELOJ = { x: -4.0, z: -1.3 };
+const RELOJ = { x: 0.1, z: -0.5 };
 {
   const s = canvasTex(640, 340);
   updaters.push((t) => {
@@ -37,7 +37,7 @@ const RELOJ = { x: -4.0, z: -1.3 };
   const g = new THREE.Group();
   const caja = mesh(new RoundedBoxGeometry(2.3, 1.3, 0.4, 4, 0.08), std(0x101830, { metalness: 0.6, roughness: 0.35 })); caja.position.y = 0.65;
   const scr = new THREE.Mesh(new THREE.PlaneGeometry(2.14, 1.14), new THREE.MeshBasicMaterial({ map: s.tex, toneMapped: false })); scr.position.set(0, 0.65, 0.202);
-  g.add(caja, scr); g.position.set(RELOJ.x, 0.4, RELOJ.z); g.rotation.y = 0.3;
+  g.add(caja, scr); g.position.set(RELOJ.x, 0.4, RELOJ.z); g.rotation.y = -0.15;
   addPart(g, { t0: 0.3, from: [0, 5, 0] });
 }
 
@@ -244,7 +244,7 @@ iniciar({
     [23.6, 0.2, 2.3, -0.4, 19.5, 26, 22], [DURATION, 0.2, 2.3, -0.4, 18.6, 44, 22],
   ],
   CAM_V: [
-    [0.0, PHONE.x - 1.0, 3.2, PHONE.z - 0.8, 15.5, 18, 26], [4.4, PHONE.x - 1.0, 3.0, PHONE.z - 0.8, 14.5, 12, 26],
+    [0.0, PHONE.x + 1.0, 3.2, PHONE.z - 0.6, 14.5, 10, 26], [4.4, PHONE.x + 1.0, 3.0, PHONE.z - 0.6, 13.5, 4, 26],
     [5.6, PHONE.x, 3.3, PHONE.z, 9.8, 10, 14], [8.6, PHONE.x, 3.3, PHONE.z, 9.4, 16, 14],
     [9.8, FICHA.x - 0.8, 2.6, FICHA.z - 1.0, 13.5, -6, 46], [13.2, FICHA.x - 0.8, 2.6, FICHA.z - 1.0, 13.0, 0, 46],
     [14.4, AGENDA.x - 0.3, 2.9, AGENDA.z, 10.5, -22, 16], [17.8, AGENDA.x - 0.3, 2.9, AGENDA.z, 10.1, -16, 16],

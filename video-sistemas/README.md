@@ -8,8 +8,9 @@ Dos animaciones 3D de montaje, pieza por pieza, para promocionar sistemas a medi
 | Tienda online | 37 s | Catálogo · Carrito · Pago con Mercado Pago · Stock automático · Panel de pedidos | `out/corto-tienda-online.mp4`, `out/corto-tienda-online-vertical.mp4` |
 | Del Excel al sistema (vertical) | 34 s | Semana 1 a 4: cómo trabajás hoy · Un solo lugar · Adiós planillas · Andando | `out/corto-excel-a-sistema-vertical.mp4` |
 | ¿Cuánto te cuesta no medir? (vertical) | 38 s | Juntamos tus datos · Los ordenamos · Las fugas · 3 decisiones | `out/corto-cuanto-cuesta-no-medir-vertical.mp4` |
+| El vendedor que nunca duerme (vertical) | 34 s | 2:14 Responde · 2:15 Califica · 2:17 Agenda · 8:00 Todo en el CRM | `out/corto-vendedor-nocturno-vertical.mp4` |
 
-Además están programados, sin video final aprobado: `curso` (curso, próximamente) y `vendedor` (el vendedor que nunca duerme). En estos cortos nuevos todos los datos son de ejemplo.
+Además está programado, sin video final aprobado: `curso` (curso, próximamente). En estos cortos nuevos todos los datos son de ejemplo.
 
 Los dos cierran con la marca: Software · Data · Automation, David Español, davidespanol.com.
 
