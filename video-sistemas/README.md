@@ -6,6 +6,10 @@ Dos animaciones 3D de montaje, pieza por pieza, para promocionar sistemas a medi
 |---|---|---|---|
 | CRM | 35 s | Fichas de clientes · Embudo de ventas · Respuesta automática · Panel comercial | `out/corto-crm.mp4`, `out/corto-crm-vertical.mp4` |
 | Tienda online | 37 s | Catálogo · Carrito · Pago con Mercado Pago · Stock automático · Panel de pedidos | `out/corto-tienda-online.mp4`, `out/corto-tienda-online-vertical.mp4` |
+| Del Excel al sistema (vertical) | 34 s | Semana 1 a 4: cómo trabajás hoy · Un solo lugar · Adiós planillas · Andando | `out/corto-excel-a-sistema-vertical.mp4` |
+| ¿Cuánto te cuesta no medir? (vertical) | 38 s | Juntamos tus datos · Los ordenamos · Las fugas · 3 decisiones | `out/corto-cuanto-cuesta-no-medir-vertical.mp4` |
+
+Además están programados, sin video final aprobado: `curso` (curso, próximamente) y `vendedor` (el vendedor que nunca duerme). En estos cortos nuevos todos los datos son de ejemplo.
 
 Los dos cierran con la marca: Software · Data · Automation, David Español, davidespanol.com.
 
@@ -22,7 +26,7 @@ Los dos cierran con la marca: Software · Data · Automation, David Español, da
 ```bash
 npm install
 npm run preview                                  # http://127.0.0.1:5173/index.html?video=crm (o ?video=tienda)
-node render.mjs --video crm                      # out/corto-crm.mp4
+node render.mjs --video crm                      # out/corto-crm.mp4 (videos: crm, tienda, excel, medir, curso, vendedor)
 node render.mjs --video tienda --formato vertical
 node render.mjs --video crm --stills 7,11.5      # cuadros sueltos en out/stills/
 bash audio/mezcla.sh crm                         # rehace solo el sonido sobre out/sin-audio-crm.mp4
