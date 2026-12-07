@@ -10,6 +10,9 @@ Dos animaciones 3D de montaje, pieza por pieza, para promocionar sistemas a medi
 | ¿Cuánto te cuesta no medir? (vertical) | 38 s | Juntamos tus datos · Los ordenamos · Las fugas · 3 decisiones | `out/corto-cuanto-cuesta-no-medir-vertical.mp4` |
 | El vendedor que nunca duerme (vertical) | 34 s | 2:14 Responde · 2:15 Califica · 2:17 Agenda · 8:00 Todo en el CRM | `out/corto-vendedor-nocturno-vertical.mp4` |
 | Dejá de guardar cursos · curso próximamente (vertical) | 36 s | Un solo camino · Proyecto real · Clases cortas · Te lo llevás armado | `out/corto-curso-proximamente-vertical.mp4` |
+| Claude para contadores · curso próximamente (vertical) | 35 s | Conciliación · Resúmenes · Vencimientos · Tu asistente | `out/corto-claude-para-contadores-vertical.mp4` |
+| Reels en piloto automático · curso próximamente (vertical) | 34 s | Idea · Guión · Video · Publicación | `out/corto-reels-piloto-automatico-vertical.mp4` |
+| Serie «1 tarea, 1 minuto» (vertical, 3 episodios) | 15 s c/u | Presupuesto · Acta de reunión · Excel en limpio | `out/corto-1-tarea-*-vertical.mp4` (`--video tarea1/2/3`, código en `src/tarea.js`) |
 
 En estos cortos nuevos todos los datos son de ejemplo (el 147 del gancho del curso es ilustrativo).
 

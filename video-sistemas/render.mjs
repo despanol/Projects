@@ -14,7 +14,7 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i < 0 ? null : args[i + 1] ?? true; };
 const VERT = opt('--formato') === 'vertical', SUF = VERT ? '-vertical' : '';
-const NOMBRES = { crm: 'corto-crm', tienda: 'corto-tienda-online', curso: 'corto-curso-proximamente', vendedor: 'corto-vendedor-nocturno', excel: 'corto-excel-a-sistema', medir: 'corto-cuanto-cuesta-no-medir' };
+const NOMBRES = { crm: 'corto-crm', tienda: 'corto-tienda-online', curso: 'corto-curso-proximamente', vendedor: 'corto-vendedor-nocturno', excel: 'corto-excel-a-sistema', medir: 'corto-cuanto-cuesta-no-medir', contadores: 'corto-claude-para-contadores', reels: 'corto-reels-piloto-automatico', tarea1: 'corto-1-tarea-presupuesto', tarea2: 'corto-1-tarea-acta-reunion', tarea3: 'corto-1-tarea-excel-limpio' };
 const VIDEO = opt('--video') || 'crm';
 if (!NOMBRES[VIDEO]) { console.error(`--video debe ser ${Object.keys(NOMBRES).join(' o ')}`); process.exit(1); }
 const FPS = 30, WORKERS = Number(opt('--workers') || 4);

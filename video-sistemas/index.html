@@ -105,7 +105,7 @@
 </div>
 <script type="module">
   // ?video=crm | tienda | curso | vendedor
-  const VIDEOS = ['crm', 'tienda', 'curso', 'vendedor', 'excel', 'medir'];
+  const VIDEOS = ['crm', 'tienda', 'curso', 'vendedor', 'excel', 'medir', 'contadores', 'reels', 'tarea1', 'tarea2', 'tarea3'];
   const v = new URLSearchParams(location.search).get('video');
   import(`./src/${VIDEOS.includes(v) ? v : 'crm'}.js`);
 </script>

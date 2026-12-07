@@ -1,0 +1,9 @@
+# archivo   volumen_dB   segundos (siguen la línea de tiempo T de src/tarea.js)
+whoosh      -14  0.0
+switch      -12  0.4
+ding        -18  2.0
+mouse-click -16  5.2 5.4 5.6 5.8 6.0 6.2 6.4
+switch      -12  7.0 7.65 8.3 8.95
+ding        -12  10.0
+whoosh      -14  12.8
+ding        -14  13.4
