@@ -47,17 +47,19 @@ davidespanol.com
 
 Se hace con la plantilla de `video-academia`: fondo violeta oscuro, títulos en JetBrains Mono, logo arriba y sin celular. Es solo texto animado: no lleva grabación ni cámara.
 
-**Gancho:** «Lo que antes armaba para empresas, ahora te lo enseño a vos.»
-**Lema:** «Hace años armo sistemas para empresas. Ahora te enseño a armar los tuyos con IA.»
+**El dato central:** lo que antes solo podía armar una empresa grande, hoy lo podés armar vos con IA. David sigue armando sistemas para empresas: la Academia se suma a eso, no lo reemplaza.
+
+**Gancho:** «Lo que antes solo podía armar una empresa grande, hoy lo podés armar vos.»
+**Lema:** «Armo sistemas para empresas. Y ahora te enseño a armar los tuyos con IA.»
 
 | Tiempo | Escena | Texto en pantalla | Sonido |
 |---|---|---|---|
-| 0,0–3,5 | Gancho al centro; «a vos» en violeta | Lo que antes armaba para empresas, / ahora te lo enseño **a vos.** | whoosh |
+| 0,0–3,5 | Gancho al centro: «una empresa grande» aparece y se achica; «vos» entra en violeta | Lo que antes solo podía armar **una empresa grande**, / hoy lo podés armar **vos.** | whoosh · ding |
 | 3,5–8,0 | Se escribe el nombre como en una terminal (cursor parpadeando) y entran tres chips de a uno | Soy David Español. / Programador · Analista · Científico de datos | mouse-click (tipeo) · switch ×3 |
-| 8,0–13,0 | Rótulo arriba y tres líneas que se tachan solas, de izquierda a derecha | HACE AÑOS · Trabajo con bancos y empresas que necesitan: / ~~Tareas a mano~~ → automatizadas / ~~Datos sueltos~~ → ordenados / ~~Decisiones a ojo~~ → con datos | page-turn · switch ×3 |
-| 13,0–18,0 | Las tres líneas se juntan en un bloque que se ilumina | LO QUE APRENDÍ · Con la IA, eso ya no es solo para empresas grandes. / **Vos también lo podés armar.** | whoosh · ding |
-| 18,0–23,0 | Entra la tarjeta de la Academia (como las del reel) | POR ESO · Armo la Academia para que crezcas con IA en tu trabajo. / En cada curso te llevás **algo armado y listo para usar.** | switch · ding |
-| 23,0–27,0 | Lema grande al centro | Hace años armo sistemas para empresas. / Ahora te enseño a armar **los tuyos** con IA. | whoosh |
+| 8,0–13,0 | Rótulo arriba y tres sistemas que aparecen de a uno, cada uno con un ícono simple | TODOS LOS DÍAS · Armo sistemas para bancos y empresas: / Automatizar tareas · Ordenar sus datos · Decidir con números | page-turn · switch ×3 |
+| 13,0–18,0 | Los tres sistemas tenían un candado con la etiqueta «Equipo grande»; el candado se abre y la etiqueta cambia por «Vos + IA» | ANTES · Hacía falta un equipo grande. / HOY · Con la IA, **lo podés armar vos.** | switch · ding |
+| 18,0–23,0 | Entra la tarjeta de la Academia (como las del reel) | POR ESO ARMO LA ACADEMIA · Para que crezcas con IA en tu trabajo. / En cada curso te llevás **algo armado y listo para usar.** | switch · ding |
+| 23,0–27,0 | Lema grande al centro | Armo sistemas para empresas. / Y ahora te enseño a armar **los tuyos** con IA. | whoosh |
 | 27,0–31,0 | Llamado (grande, unos 4 s en pantalla, como en el video 1) | Contame qué querés llevarte / Son dos minutos / **Link en la bio** | ding |
 | 31,0–34,0 | Cierre de marca | SOFTWARE · DATA · AUTOMATION / David Español / ACADEMIA / Aprendé a trabajar con IA / davidespanol.com | whoosh · ding |
 
@@ -65,13 +67,13 @@ Sin años exactos, sin nombres de clientes y sin cifras: todo sale de lo que con
 
 **Caption**
 ```
-Hace años armo sistemas para empresas. Ahora te enseño a armar los tuyos con IA. 👇
+Lo que antes solo podía armar una empresa grande, hoy lo podés armar vos. 👇
 
-Soy David Español: programador, analista y científico de datos. Trabajo con bancos y empresas que necesitan automatizar tareas, ordenar sus datos y decidir mejor.
+Soy David Español: programador, analista y científico de datos. Armo sistemas para bancos y empresas que necesitan automatizar tareas, ordenar sus datos y decidir con números.
 
-Lo que aprendí: con la IA, eso ya no es solo para empresas grandes. Vos también lo podés armar.
+Antes, eso necesitaba un equipo grande. Hoy, con la IA, lo podés armar vos.
 
-Por eso armo la Academia, para que crezcas con IA en tu trabajo. En cada curso te llevás algo armado y listo para usar.
+Por eso armo la Academia: para que crezcas con IA en tu trabajo. En cada curso te llevás algo armado y listo para usar.
 
 ¿Qué te gustaría llevarte? Contame en la encuesta, son dos minutos. Link en la bio.
 
