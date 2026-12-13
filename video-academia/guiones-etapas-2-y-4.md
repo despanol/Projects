@@ -1,5 +1,7 @@
 # Guiones · Etapas 2 y 4 de la campaña de David Español Academia
 
+> Sin Meta Business: ningún video usa palabras clave por privado. Los llamados van a «link en la bio» (campus o encuesta en davidespanol.com/campus/armar). Sin fechas.
+
 Ideas 3, 4 y de la 8 a la 12. Todos los videos son verticales de 1080×1920 y llevan solo efectos de `audio/sfx` (whoosh, switch, ding, mouse-click, page-turn), sin música y sin voz generada.
 
 **Reglas que se aplican a todos los videos**
@@ -35,7 +37,7 @@ Ideas 3, 4 y de la 8 a la 12. Todos los videos son verticales de 1080×1920 y ll
 | 11,5–15,0 | Igual, con la clase 3 | 03 · Trabajá con tus archivos / **Te llevás:** un documento real resuelto | page-turn 11,6 · ding 13,0 |
 | 15,0–18,5 | Igual, con la clase 4 | 04 · Tu primer proyecto / **Te llevás:** tu primer proyecto armado | page-turn 15,1 · ding 16,5 |
 | 18,5–21,5 | Motion: los 4 entregables se apilan como fichas con un tilde verde cada una | De la cuenta creada / al primer proyecto armado. | switch 18,6 19,1 19,6 20,1 |
-| 22,0–24,4 | Lema grande y llamado | 4 clases. 4 cosas funcionando. / Gratis con tu cuenta. Escribime INICIO y te paso el link. | whoosh 22,0 |
+| 22,0–24,4 | Lema grande y llamado | 4 clases. 4 cosas funcionando. / Gratis con tu cuenta. Entrá desde el link en la bio. | whoosh 22,0 |
 | 24,4–28,0 | Cierre de marca | Software · Data · Automation / David Español Academia / davidespanol.com | whoosh 24,4 · ding 25,85 |
 
 **Cómo quedó producido:** la pantalla del celular está recreada en HTML con la estética del campus y los textos reales de las 4 clases, porque la grabación no está en el repo. Los tiempos finales están en `inicios.html` y `audio/efectos-inicios.txt`.
@@ -55,7 +57,7 @@ Inicios de Claude son 4 clases y cada una termina en algo concreto:
 
 No te llevás apuntes. Te llevás algo que funciona.
 
-Es gratis con tu cuenta. Escribime INICIO por privado y te paso el link.
+Es gratis con tu cuenta. Entrá desde el link en la bio.
 
 David Español Academia · Software · Data · Automation
 davidespanol.com
@@ -79,7 +81,7 @@ davidespanol.com
 | 16,0–20,5 | Grabación o motion: el certificado del curso con un nombre de ejemplo | 04 · CERTIFICADO / Cuando terminás el curso. | page-turn 16,1 · ding 17,4 |
 | 20,5–23,0 | Motion: las 4 piezas encajan en una sola tarjeta de curso | Clase · Encuentro · Entregable · Certificado | switch 20,6 21,1 21,6 22,1 |
 | 23,0–25,5 | Lema | En cada curso te llevás algo / armado y listo para usar. | whoosh 23,0 |
-| 25,5–28,0 | Cierre de marca y llamado | Empezá con Inicios de Claude, gratis · Escribime INICIO / Software · Data · Automation / David Español Academia / davidespanol.com | ding 25,8 |
+| 25,5–28,0 | Cierre de marca y llamado | Empezá con Inicios de Claude, gratis · Link en la bio / Software · Data · Automation / David Español Academia / davidespanol.com | ding 25,8 |
 
 **Tomas que hacen falta:**
 - Una lección con video.
@@ -100,7 +102,7 @@ davidespanol.com
 
 En cada curso te llevás algo armado y listo para usar. No apuntes.
 
-Para probar, empezá con Inicios de Claude, gratis con tu cuenta. Escribime INICIO.
+Para probar, empezá con Inicios de Claude, gratis con tu cuenta. Link en la bio.
 
 David Español Academia · Software · Data · Automation
 davidespanol.com
@@ -268,7 +270,7 @@ Hay dos pantallas de chat, una arriba de la otra. La de arriba tiene borde gris 
 | 7,0–15,0 | Pantalla de abajo: el pedido se arma con 4 chips de color, uno por vez | **Contexto:** Tengo una ferretería y el cliente pidió presupuesto hace 10 días. / **Tarea:** Escribile para retomar la conversación. / **Formato:** Mail corto, 4 líneas, tono cercano. / **Ejemplo:** «Hola Marta, ¿pudiste ver el presupuesto?» | switch 7,2 9,0 10,8 12,6 |
 | 15,0–18,0 | Respuesta concreta y con el tono pedido. Halo verde | PEDIDO CON FÓRMULA / Respuesta lista para mandar. | ding 15,3 |
 | 18,0–20,0 | Los 4 chips se juntan en una línea | Contexto + Tarea + Formato + Ejemplo | whoosh 18,0 |
-| 20,0–22,0 | Cierre | Te la llevás en Inicios de Claude, gratis · Escribime INICIO / Software · Data · Automation / David Español Academia / davidespanol.com | ding 20,3 |
+| 20,0–22,0 | Cierre | Te la llevás en Inicios de Claude, gratis · Link en la bio / Software · Data · Automation / David Español Academia / davidespanol.com | ding 20,3 |
 
 La ferretería, Marta y los textos son de ejemplo, y llevan el chip «Datos de ejemplo».
 
@@ -286,7 +288,7 @@ El problema no es la IA. Es cómo le pedís. 👇
 
 Resultado: un mail listo para mandar.
 
-Te llevás tu fórmula para pedir en la clase 2 de Inicios de Claude, gratis con tu cuenta. Escribime INICIO.
+Te llevás tu fórmula para pedir en la clase 2 de Inicios de Claude, gratis con tu cuenta. Link en la bio.
 
 Guardalo para tu próximo pedido. 📌
 

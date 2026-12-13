@@ -13,6 +13,7 @@ Dos animaciones 3D de montaje, pieza por pieza, para promocionar sistemas a medi
 | Claude para contadores · curso próximamente (vertical) | 35 s | Conciliación · Resúmenes · Vencimientos · Tu asistente | `out/corto-claude-para-contadores-vertical.mp4` |
 | Reels en piloto automático · curso próximamente (vertical) | 34 s | Idea · Guión · Video · Publicación | `out/corto-reels-piloto-automatico-vertical.mp4` |
 | Serie «1 tarea, 1 minuto» (vertical, 3 episodios) | 15 s c/u | Presupuesto · Acta de reunión · Excel en limpio | `out/corto-1-tarea-*-vertical.mp4` (`--video tarea1/2/3`, código en `src/tarea.js`) |
+| Se está armando · David Español Academia (vertical) | 36 s | Tu campus · Clases grabadas · Entregables · Encuentros en vivo · Certificado · ¿Qué te gustaría llevarte? | `out/corto-academia-se-esta-armando-vertical.mp4` (`--video academia1`) |
 
 En estos cortos nuevos todos los datos son de ejemplo (el 147 del gancho del curso es ilustrativo).
 

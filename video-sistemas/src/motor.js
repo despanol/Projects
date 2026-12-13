@@ -190,6 +190,7 @@ export function kpi(ctx, x, y, w, h, etiqueta, valor, sub, color, a = 1) {
 // ---------- arranque: cámara, rótulos, gancho, cierre ----------
 // CAM: [t, tx, ty, tz, radio, azimut°, elevación°]; tramos pares son traslados, impares deriva lenta.
 export function iniciar({ DURATION, T, STEPS, CAM_H, CAM_V, gancho, cierre }) {
+  const M = { ...MARCA, ...(cierre.marca || {}) }; // un corto puede cambiar nombre o rol del cierre (p. ej. la academia)
   const CAM = VERT ? CAM_V : CAM_H;
   function updateCamera(t) {
     let i = 0; while (i < CAM.length - 2 && t > CAM[i + 1][0]) i++;
@@ -226,13 +227,13 @@ export function iniciar({ DURATION, T, STEPS, CAM_H, CAM_V, gancho, cierre }) {
     + (gancho.nota ? `<div class="nota">${gancho.nota}</div>` : '');
   const gNum = document.querySelector('#gancho .num'), gL1 = document.querySelector('#gancho .l1'),
     gL2 = document.querySelector('#gancho .l2'), gNota = document.querySelector('#gancho .nota');
-  $('brand').textContent = MARCA.lineas.join(' · ');
+  $('brand').textContent = M.lineas.join(' · ');
   $('pips').innerHTML = '<span class="lbl"></span>' + STEPS.map(() => '<span class="pip"><i></i></span>').join('');
   $('end').innerHTML = `<div class="blk a"><div class="lema">${cierre.lema}</div><div class="rule"></div>
     <div class="serv">${cierre.servicios.map((x) => `<em>${x}</em>`).join('<span>·</span>')}</div></div>
-    <div class="blk b"><div class="marca">${MARCA.lineas.join('<span>·</span>')}</div>
-    <div class="nombre">${MARCA.nombre}</div><div class="rol">${MARCA.rol}</div>
-    <div class="web">${MARCA.web}<i>→</i></div>${cierre.cta ? `<div class="cta">${cierre.cta}</div>` : ''}</div>`;
+    <div class="blk b"><div class="marca">${M.lineas.join('<span>·</span>')}</div>
+    <div class="nombre">${M.nombre}</div><div class="rol">${M.rol}</div>
+    <div class="web">${M.web}<i>→</i></div>${cierre.cta ? `<div class="cta">${cierre.cta}</div>` : ''}</div>`;
   const pipEls = [...document.querySelectorAll('#pips .pip i')], pipLbl = document.querySelector('#pips .lbl');
   const endA = document.querySelector('#end .a'), kidsA = [...endA.children], kidsB = [...document.querySelectorAll('#end .b > *')];
 

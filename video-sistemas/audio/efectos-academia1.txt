@@ -1,0 +1,22 @@
+# archivo   volumen_dB   segundos (siguen la línea de tiempo T de src/academia1.js)
+whoosh      -14  0.0
+ding        -20  1.6
+whoosh      -15  3.8
+switch      -12  4.95 5.45 5.7 5.95 6.2
+ding        -17  6.4
+whoosh      -15  7.8
+switch      -12  9.05 9.45 9.85 10.25
+whoosh      -15  11.8
+mouse-click -14  13.2 13.55 13.9 14.25
+ding        -18  14.5
+whoosh      -15  15.8
+switch      -12  17.05
+ding        -17  17.8
+whoosh      -15  19.8
+switch      -12  21.05
+ding        -16  22.1
+whoosh      -15  23.8
+page-turn   -17  24.4 25.35 26.3 27.25
+ding        -18  27.5
+whoosh      -14  28.4 31.6
+ding        -13  32.6
