@@ -101,7 +101,7 @@ body { font-family: Inter, sans-serif; color: var(--texto); position: relative; 
 </div>
 
 <script>
-const DURATION = 34, FPS = 30;
+const DURATION = 36, FPS = 30;
 window.DURATION = DURATION;
 const $ = (id) => document.getElementById(id);
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
@@ -118,7 +118,7 @@ const show = (el, k, dy = 40, s = null) => {
 };
 
 // Línea de tiempo (segundos)
-const T = { gancho: 0, tel: 3.6, lecciones: 7.9, curso: 12.6, cursos: 17.4, lema: 25.0, cierre: 28.6 };
+const T = { gancho: 0, tel: 3.6, lecciones: 7.9, curso: 12.6, cursos: 17.4, lema: 25.0, cierre: 30.6 };
 
 // ---------- cuadros de la grabación ----------
 const CLIPS = {
@@ -228,7 +228,7 @@ window.renderFrame = (t) => {
   // lema
   show($('l1'), vida(t, T.lema + 0.1, T.cierre - 0.5));
   show($('l2'), vida(t, T.lema + 0.9, T.cierre - 0.5));
-  show($('l3'), vida(t, T.lema + 1.9, T.cierre - 0.5));
+  show($('l3'), vida(t, T.lema + 1.7, T.cierre - 0.5));
 
   // cierre con la marca
   ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'].forEach((id, i) => show($(id), vida(t, T.cierre + 0.2 + i * 0.25, 99), 40, id === 'c6' ? 0.9 + 0.1 * easeBack(prog(t, T.cierre + 1.45, T.cierre + 1.9)) : null));
