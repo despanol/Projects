@@ -14,7 +14,7 @@ Ideas 3, 4 y de la 8 a la 12. Todos los videos son verticales de 1080×1920 y ll
 
 | Idea | Plantilla | Duración |
 |---|---|---|
-| 3 · Inicios de Claude | `video-academia` (grabación del campus + texto animado) | 26 s |
+| 3 · Inicios de Claude | `video-academia/inicios.html` (pantalla del campus recreada + texto animado) · **producido**: `out/reel-inicios-de-claude.mp4` | 28 s |
 | 4 · Así se cursa | `video-academia` (grabación del campus + texto animado) | 28 s |
 | 8 a 11 · «1 tarea, 1 minuto» | `video-sistemas/src/tarea.js`, episodios 4 a 7 (mismos tiempos `T` de la serie) | 15 s |
 | 12 · La fórmula para pedir | Variante de `tarea.js` con dos pantallas | 22 s |
@@ -35,8 +35,10 @@ Ideas 3, 4 y de la 8 a la 12. Todos los videos son verticales de 1080×1920 y ll
 | 11,5–15,0 | Igual, con la clase 3 | 03 · Trabajá con tus archivos / **Te llevás:** un documento real resuelto | page-turn 11,6 · ding 13,0 |
 | 15,0–18,5 | Igual, con la clase 4 | 04 · Tu primer proyecto / **Te llevás:** tu primer proyecto armado | page-turn 15,1 · ding 16,5 |
 | 18,5–21,5 | Motion: los 4 entregables se apilan como fichas con un tilde verde cada una | De la cuenta creada / al primer proyecto armado. | switch 18,6 19,1 19,6 20,1 |
-| 21,5–23,5 | Lema grande sobre negro | 4 clases. 4 cosas funcionando. | whoosh 21,5 |
-| 23,5–26,0 | Cierre de marca y llamado | Gratis con tu cuenta · Escribime INICIO / Software · Data · Automation / David Español Academia / davidespanol.com | ding 23,8 |
+| 22,0–24,4 | Lema grande y llamado | 4 clases. 4 cosas funcionando. / Gratis con tu cuenta. Escribime INICIO y te paso el link. | whoosh 22,0 |
+| 24,4–28,0 | Cierre de marca | Software · Data · Automation / David Español Academia / davidespanol.com | whoosh 24,4 · ding 25,85 |
+
+**Cómo quedó producido:** la pantalla del celular está recreada en HTML con la estética del campus y los textos reales de las 4 clases, porque la grabación no está en el repo. Los tiempos finales están en `inicios.html` y `audio/efectos-inicios.txt`.
 
 **Tomas que hacen falta:** el catálogo y la lista de lecciones de Inicios. El tramo de 17,5 s a 19,2 s de la grabación (que `clips.sh` ya extrae) sirve para la lista. Si las 4 clases no entran en una sola pantalla, se graba un scroll lento.
 

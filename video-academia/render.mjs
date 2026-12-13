@@ -3,6 +3,7 @@
 //   node render.mjs               -> out/reel-academia.mp4 (1080x1920, 30 fps)
 //   node render.mjs --stills 5,9.5 -> out/stills/*.jpg en esos segundos (para revisar)
 //   node render.mjs --serve       -> servidor para verlo en el navegador
+//   node render.mjs --video inicios -> out/reel-inicios-de-claude.mp4 (página inicios.html, efectos-inicios.txt)
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +14,9 @@ import { createRequire } from 'node:module';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i < 0 ? null : args[i + 1] ?? true; };
-const VERT = true, SUF = '', VIDEO = 'academia', NOMBRES = { academia: 'reel-academia' };
+const VERT = true, SUF = '', VIDEO = opt('--video') || 'academia';
+const NOMBRES = { academia: 'reel-academia', inicios: 'reel-inicios-de-claude' };
+const PAGINA = VIDEO === 'academia' ? 'index.html' : `${VIDEO}.html`;
 const FPS = 30, WORKERS = Number(opt('--workers') || 4);
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 
@@ -26,7 +29,7 @@ const server = http.createServer((req, res) => {
 });
 const port = Number(opt('--port') || 0);
 await new Promise((r) => server.listen(port || (opt('--serve') ? 5173 : 0), '127.0.0.1', r));
-const url = `http://127.0.0.1:${server.address().port}/index.html`;
+const url = `http://127.0.0.1:${server.address().port}/${PAGINA}`;
 
 if (opt('--serve')) { console.log(`Vista previa: ${url}`); await new Promise(() => {}); }
 

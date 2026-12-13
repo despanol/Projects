@@ -1,0 +1,11 @@
+# archivo   volumen_dB   segundos (siguen la línea de tiempo T de inicios.html)
+whoosh      -14  0.1
+switch      -12  2.6
+page-turn   -18  8.35 11.85 15.35
+mouse-click -14  6.1 9.6 13.1 16.6
+ding        -20  6.4 9.9 13.4 16.9
+whoosh      -14  19.0
+switch      -12  19.9 20.4 20.9 21.4
+whoosh      -14  22.0
+whoosh      -14  24.4
+ding        -13  25.85

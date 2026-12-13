@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel Inicios de Claude · David Español Academia</title>
+<!--
+  Idea 3 de la campaña: Inicios de Claude, 4 clases → 4 entregables (28 s, 1080x1920).
+  La pantalla del celular está recreada en HTML con la misma estética del campus: no usa la grabación.
+  Los títulos, descripciones y entregables de las clases son los cargados en el campus (tabla lecciones).
+  Render: node render.mjs --video inicios
+-->
+<style>
+@font-face { font-family: Inter; font-weight: 400; src: url(fonts/inter-latin-400-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 500; src: url(fonts/inter-latin-500-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 700; src: url(fonts/inter-latin-700-normal.woff2); }
+@font-face { font-family: Mono; font-weight: 400; src: url(fonts/jetbrains-mono-latin-400-normal.woff2); }
+@font-face { font-family: Mono; font-weight: 700; src: url(fonts/jetbrains-mono-latin-700-normal.woff2); }
+:root { --bg: #0c0a14; --violeta: #8b5cf6; --lila: #c4b5fd; --turquesa: #22d3ee; --texto: #f5f3ff; --gris: #a9a3c2; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { font-family: Inter, sans-serif; color: var(--texto); position: relative; }
+.abs { position: absolute; }
+#fondo { inset: 0; }
+#marca { left: 64px; top: 64px; display: flex; align-items: center; gap: 16px; font-family: Mono; font-size: 26px; letter-spacing: .02em; }
+#marca .logo { display: grid; grid-template-columns: 18px 18px; gap: 4px; }
+#marca .logo i { width: 18px; height: 18px; background: var(--texto); display: block; }
+#marca .logo i:nth-child(4) { background: var(--violeta); }
+#marca small { display: block; font-size: 17px; letter-spacing: .3em; color: var(--lila); }
+/* gancho */
+.centro { left: 80px; right: 80px; top: 0; height: 1920px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.g1 { font-family: Mono; font-weight: 700; font-size: 88px; line-height: 1.12; }
+.g1 em, .lema2 em { font-style: normal; color: var(--violeta); }
+.g2 { font-family: Mono; font-weight: 700; font-size: 88px; line-height: 1.12; margin-top: 50px; color: var(--lila); }
+/* rótulos */
+.rotulo { left: 80px; right: 80px; top: 190px; }
+.rotulo .kick { font-family: Mono; font-size: 28px; letter-spacing: .18em; color: var(--turquesa); margin-bottom: 22px; }
+.rotulo h2 { font-family: Mono; font-weight: 700; font-size: 60px; line-height: 1.14; }
+.rotulo h2 span { color: var(--lila); }
+/* celular */
+#tel { left: 250px; top: 690px; width: 580px; height: 1100px; border-radius: 70px; background: #17141f;
+  padding: 14px; box-shadow: 0 0 0 2px #2c2640, 0 40px 120px rgba(0,0,0,.7), 0 0 160px rgba(139,92,246,.25); transform-origin: 50% 0; }
+#tel .isla { position: absolute; left: 50%; top: 30px; width: 130px; height: 34px; margin-left: -65px; border-radius: 20px; background: #000; z-index: 3; }
+#pant { width: 552px; height: 1072px; border-radius: 58px; overflow: hidden; background: #121016; position: relative; }
+#nav { position: absolute; left: 0; right: 0; top: 0; height: 128px; padding: 72px 28px 0; background: #121016; z-index: 2; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid #221e2e; }
+#nav .ham { width: 26px; height: 18px; border-top: 3px solid #cfc9e6; border-bottom: 3px solid #cfc9e6; position: relative; }
+#nav .ham::after { content: ''; position: absolute; left: 0; right: 0; top: 4.5px; border-top: 3px solid #cfc9e6; }
+#nav .bus { flex: 1; height: 44px; border-radius: 22px; background: #1c1928; color: #6f6888; font-size: 17px; display: flex; align-items: center; padding-left: 20px; }
+#nav .av { width: 44px; height: 44px; border-radius: 50%; background: var(--violeta); }
+#cont { position: absolute; left: 0; right: 0; top: 128px; padding: 26px 26px 40px; }
+.volver { font-size: 17px; color: #8f88aa; }
+.gratis { margin-top: 22px; font-family: Mono; font-size: 14px; letter-spacing: .25em; color: var(--turquesa); }
+.ctit { margin-top: 8px; font-family: Mono; font-weight: 700; font-size: 34px; }
+.csub { margin-top: 6px; font-size: 17px; color: #8f88aa; }
+.prog { margin-top: 22px; border-radius: 18px; background: #1a1724; padding: 18px 20px; font-size: 16px; color: #a9a3c2; }
+.prog .barra { margin-top: 12px; height: 8px; border-radius: 4px; background: #2a2540; overflow: hidden; }
+.prog .barra i { display: block; height: 100%; width: 0; background: var(--violeta); border-radius: 4px; }
+.lec { position: relative; margin-top: 18px; border-radius: 22px; border: 2px solid #2a2540; background: #17141f; padding: 22px 22px 22px 86px; height: 262px; }
+.lec .num { position: absolute; left: 22px; top: 22px; width: 46px; height: 46px; border-radius: 50%; background: #241f35; color: var(--lila);
+  font-family: Mono; font-size: 17px; display: flex; align-items: center; justify-content: center; }
+.lec .num svg { width: 24px; height: 24px; }
+.lec h4 { font-size: 21px; font-weight: 700; line-height: 1.25; }
+.lec p { margin-top: 8px; font-size: 16px; line-height: 1.42; color: #8f88aa; }
+.lec .ll { margin-top: 10px; font-size: 16px; line-height: 1.35; color: #d8d3ee; }
+.lec .ll b { color: var(--violeta); font-weight: 700; }
+.toque { position: absolute; width: 70px; height: 70px; border-radius: 50%; background: rgba(255,255,255,.35); border: 3px solid rgba(255,255,255,.7); pointer-events: none; z-index: 4; }
+/* fichas de entregables */
+#fichas { left: 70px; right: 70px; top: 700px; display: flex; flex-direction: column; gap: 30px; }
+.ficha { position: relative; border-radius: 30px; padding: 34px 140px 34px 42px; background: #16131f; border: 2px solid #2a2540; }
+.ficha .n { font-family: Mono; font-size: 24px; letter-spacing: .2em; color: var(--turquesa); }
+.ficha .e { margin-top: 10px; font-family: Mono; font-weight: 700; font-size: 38px; line-height: 1.18; }
+.ficha .ok { position: absolute; right: 34px; top: 50%; width: 70px; height: 70px; margin-top: -35px; border-radius: 50%; background: var(--violeta);
+  display: flex; align-items: center; justify-content: center; }
+.ficha .ok svg { width: 38px; height: 38px; }
+/* lema y cierre */
+.lema1 { font-family: Mono; font-weight: 700; font-size: 84px; line-height: 1.12; color: var(--gris); }
+.lema2 { font-family: Mono; font-weight: 700; font-size: 84px; line-height: 1.12; margin-top: 16px; }
+.lema3 { margin-top: 80px; font-size: 38px; line-height: 1.4; color: var(--texto); }
+.lema3 b { color: var(--turquesa); font-weight: 700; font-family: Mono; }
+.lineas { font-family: Mono; font-size: 30px; letter-spacing: .28em; color: var(--lila); }
+.nombre { font-family: Mono; font-weight: 700; font-size: 104px; line-height: 1.05; margin-top: 40px; }
+.acad { font-family: Mono; font-size: 40px; letter-spacing: .5em; color: var(--violeta); margin-top: 18px; padding-left: .5em; }
+.rol { font-size: 38px; color: var(--gris); margin-top: 54px; }
+.web { margin-top: 70px; font-family: Mono; font-weight: 700; font-size: 44px; padding: 26px 54px; border-radius: 60px; background: var(--violeta); color: #fff; }
+.raya { width: 120px; height: 6px; background: var(--turquesa); margin-top: 50px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<canvas id="fondo" class="abs" width="1080" height="1920"></canvas>
+<div id="marca" class="abs"><span class="logo"><i></i><i></i><i></i><i></i></span><span>david español<small>ACADEMIA</small></span></div>
+
+<div id="gancho" class="abs centro">
+  <div class="g1" id="g1">¿Nunca usaste <em>Claude</em>?</div>
+  <div class="g2" id="g2">Empezá por acá.</div>
+</div>
+
+<div class="abs rotulo" id="r0"><div class="kick">INICIOS DE CLAUDE · GRATIS</div><h2>4 clases. Cada una termina en <span>algo concreto.</span></h2></div>
+<div id="rotulos"></div>
+
+<div id="tel" class="abs"><div id="pant">
+  <div id="nav"><div class="ham"></div><div class="bus">Buscar lecciones…</div><div class="av"></div></div>
+  <div id="cont">
+    <div class="volver">← Mis cursos</div>
+    <div class="gratis">GRATIS</div>
+    <div class="ctit">Inicios de Claude</div>
+    <div class="csub">Gratis con tu cuenta del campus</div>
+    <div class="prog"><span id="progtxt">0 de 4 entregables</span><div class="barra"><i id="progbar"></i></div></div>
+    <div id="lecs"></div>
+  </div>
+  <div class="toque" id="toque"></div>
+</div><div class="isla"></div></div>
+
+<div class="abs rotulo" id="r5" style="top:330px"><div class="kick">INICIOS DE CLAUDE</div><h2>De la cuenta creada al <span>primer proyecto armado.</span></h2></div>
+<div id="fichas" class="abs"></div>
+
+<div id="lema" class="abs centro">
+  <div class="lema1" id="l1">4 clases.</div>
+  <div class="lema2" id="l2">4 cosas<br><em>funcionando.</em></div>
+  <div class="lema3" id="l3">Gratis con tu cuenta.<br>Escribime <b>INICIO</b> y te paso el link.</div>
+</div>
+
+<div id="cierre" class="abs centro">
+  <div class="lineas" id="c1">SOFTWARE · DATA · AUTOMATION</div>
+  <div class="nombre" id="c2">David Español</div>
+  <div class="acad" id="c3">ACADEMIA</div>
+  <div class="raya" id="c4"></div>
+  <div class="rol" id="c5">Aprendé a trabajar con IA</div>
+  <div class="web" id="c6">davidespanol.com</div>
+</div>
+
+<script>
+const DURATION = 28;
+window.DURATION = DURATION;
+const $ = (id) => document.getElementById(id);
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const prog = (t, a, b) => clamp01((t - a) / (b - a));
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeInOut = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeBack = (x) => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const vida = (t, a, b, d = .45) => Math.min(easeOut(prog(t, a, a + d)), 1 - easeInOut(prog(t, b, b + d)));
+const show = (el, k, dy = 40, s = null) => {
+  el.style.opacity = k;
+  el.style.transform = `translateY(${(1 - k) * dy}px)` + (s != null ? ` scale(${s})` : '');
+  el.style.visibility = k <= 0.001 ? 'hidden' : 'visible';
+};
+
+// Línea de tiempo (segundos): gancho, celular, clases 1 a 4, fichas, lema, cierre
+const T = { tel: 2.5, clases: [5.0, 8.5, 12.0, 15.5], fichas: 19.0, lema: 22.0, cierre: 24.4 };
+
+// Clases de Inicios de Claude, tal como están en el campus
+const CLASES = [
+  { tit: 'Tu cuenta y tu primer pedido', desc: 'Por qué ahora, qué es Claude, cómo crear la cuenta gratis y cómo está armada la pantalla. Tu primer pedido y cómo pedirle cambios.', ent: 'Tu cuenta lista y tu primer pedido' },
+  { tit: 'Cómo pedirle bien', desc: 'La fórmula de cuatro partes: contexto, tarea, formato y ejemplo. La diferencia entre un pedido genérico y uno que sirve.', ent: 'Tu fórmula para pedir' },
+  { tit: 'Trabajá con tus archivos', desc: 'PDF, planilla y foto: qué subir y qué no, cómo pedirle sobre un archivo y cómo recibir un Excel nuevo para descargar.', ent: 'Un documento real resuelto' },
+  { tit: 'Tu primer proyecto', desc: 'Qué es un proyecto, cómo escribir tus instrucciones y qué archivos subir para no repetir el contexto en cada chat.', ent: 'Tu primer proyecto armado' },
+];
+const check = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const nn = (i) => String(i + 1).padStart(2, '0');
+const minus = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+
+$('lecs').innerHTML = CLASES.map((c, i) => `<div class="lec"><div class="num">${nn(i)}</div><h4>${c.tit}</h4><p>${c.desc}</p>
+  <div class="ll"><b>Te llevás:</b> ${c.ent}</div></div>`).join('');
+$('rotulos').innerHTML = CLASES.map((c, i) => `<div class="abs rotulo" id="rc${i}"><div class="kick">CLASE ${nn(i)} · ${c.tit.toUpperCase()}</div>
+  <h2>Te llevás <span>${minus(c.ent)}.</span></h2></div>`).join('');
+$('fichas').innerHTML = CLASES.map((c, i) => `<div class="ficha"><div class="n">CLASE ${nn(i)}</div><div class="e">${c.ent}</div><div class="ok">${check}</div></div>`).join('');
+const lecEls = [...document.querySelectorAll('.lec')], fichaEls = [...document.querySelectorAll('.ficha')];
+
+// ---------- fondo (igual al reel de la academia) ----------
+const fctx = $('fondo').getContext('2d');
+const azar = (s) => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let x = Math.imul(s ^ s >>> 15, 1 | s); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
+const r = azar(11);
+const PUNTOS = Array.from({ length: 70 }, () => ({ x: r() * 1080, y: r() * 1920, v: 10 + r() * 30, s: 1.5 + r() * 2.5, c: r() < .5 ? '139,92,246' : '34,211,238', a: .15 + r() * .35 }));
+const fondo = (t) => {
+  fctx.fillStyle = '#0c0a14'; fctx.fillRect(0, 0, 1080, 1920);
+  const gx = 540 + Math.sin(t * .3) * 160, gy = 900 + Math.cos(t * .23) * 260;
+  let g = fctx.createRadialGradient(gx, gy, 0, gx, gy, 900);
+  g.addColorStop(0, 'rgba(139,92,246,.22)'); g.addColorStop(1, 'rgba(139,92,246,0)');
+  fctx.fillStyle = g; fctx.fillRect(0, 0, 1080, 1920);
+  g = fctx.createRadialGradient(1000, 1800, 0, 1000, 1800, 700);
+  g.addColorStop(0, 'rgba(34,211,238,.12)'); g.addColorStop(1, 'rgba(34,211,238,0)');
+  fctx.fillStyle = g; fctx.fillRect(0, 0, 1080, 1920);
+  fctx.strokeStyle = 'rgba(255,255,255,.035)'; fctx.lineWidth = 1;
+  const off = (t * 12) % 60;
+  for (let x = 0; x <= 1080; x += 60) { fctx.beginPath(); fctx.moveTo(x + .5, 0); fctx.lineTo(x + .5, 1920); fctx.stroke(); }
+  for (let y = -60; y <= 1920; y += 60) { fctx.beginPath(); fctx.moveTo(0, y + off + .5); fctx.lineTo(1080, y + off + .5); fctx.stroke(); }
+  for (const p of PUNTOS) {
+    const y = ((p.y - t * p.v) % 1920 + 1920) % 1920;
+    fctx.fillStyle = `rgba(${p.c},${p.a})`; fctx.beginPath(); fctx.arc(p.x, y, p.s, 0, 7); fctx.fill();
+  }
+};
+
+// scroll del celular para que cada clase quede a la vista
+const SCROLL = [0, 250, 530, 640];
+const scrollEn = (t) => {
+  let y = SCROLL[0];
+  for (let i = 1; i < 4; i++) y = y + (SCROLL[i] - y) * easeInOut(prog(t, T.clases[i] - 0.15, T.clases[i] + 0.55));
+  return y;
+};
+
+// ---------- cuadro ----------
+window.renderFrame = (t) => {
+  fondo(t);
+  show($('marca'), vida(t, 0.2, T.cierre - 0.6), 0);
+
+  // gancho
+  show($('g1'), vida(t, 0.1, T.tel - 0.35), 50);
+  show($('g2'), vida(t, 0.8, T.tel - 0.35), 50);
+
+  // rótulos
+  show($('r0'), vida(t, T.tel + 0.25, T.clases[0] - 0.35));
+  CLASES.forEach((_, i) => show($(`rc${i}`), vida(t, T.clases[i] + 0.1, (T.clases[i + 1] ?? T.fichas) - 0.35)));
+
+  // celular
+  const kin = easeOut(prog(t, T.tel, T.tel + 0.8)), kout = easeInOut(prog(t, T.fichas - 0.5, T.fichas + 0.2));
+  const tel = $('tel');
+  tel.style.opacity = Math.min(kin, 1 - kout);
+  tel.style.visibility = t < T.tel || t > T.fichas + 0.2 ? 'hidden' : 'visible';
+  tel.style.transform = `translateY(${(1 - kin) * 900 + kout * 1100}px) rotate(${(1 - kin) * -6}deg)`;
+  $('cont').style.transform = `translateY(${-scrollEn(t)}px)`;
+
+  // clase activa: borde violeta, toque y tilde; la barra de entregables avanza
+  let hechos = 0;
+  lecEls.forEach((el, i) => {
+    const a = T.clases[i], fin = T.clases[i + 1] ?? T.fichas;
+    const on = t >= a + 0.5 && t < fin + 0.2;
+    const k = vida(t, a + 0.5, fin - 0.1, 0.3);
+    el.style.borderColor = k > 0.01 ? `rgba(139,92,246,${0.3 + 0.7 * k})` : '#2a2540';
+    el.style.boxShadow = k > 0.01 ? `0 0 ${40 * k}px rgba(139,92,246,${0.35 * k})` : 'none';
+    const kc = prog(t, a + 1.4, a + 1.75), num = el.querySelector('.num');
+    if (kc > 0) { num.innerHTML = check; num.style.background = '#8b5cf6'; num.style.transform = `scale(${easeBack(kc)})`; hechos++; }
+    else { num.textContent = nn(i); num.style.background = '#241f35'; num.style.transform = 'none'; }
+  });
+  $('progtxt').textContent = `${hechos} de 4 entregables`;
+  const hechosSuave = CLASES.reduce((s, _, i) => s + easeInOut(prog(t, T.clases[i] + 1.4, T.clases[i] + 1.9)), 0);
+  $('progbar').style.width = `${hechosSuave * 25}%`;
+
+  // toque del dedo sobre la clase activa
+  const toque = $('toque'); let kt = 0, ty = 0;
+  CLASES.forEach((_, i) => {
+    const a = T.clases[i] + 1.1, k = prog(t, a, a + 0.5);
+    if (k > 0 && k < 1) { kt = Math.sin(k * Math.PI); ty = 128 + 26 + 300 + i * 280 + 120 - scrollEn(t); }
+  });
+  toque.style.opacity = kt; toque.style.left = '400px'; toque.style.top = `${ty}px`;
+  toque.style.transform = `scale(${0.7 + 0.3 * kt})`;
+
+  // fichas con los 4 entregables
+  show($('r5'), vida(t, T.fichas + 0.2, T.lema - 0.5));
+  fichaEls.forEach((el, i) => {
+    const a = T.fichas + 0.5 + i * 0.5;
+    const k = Math.min(easeOut(prog(t, a, a + 0.5)), 1 - easeInOut(prog(t, T.lema - 0.5 + i * 0.05, T.lema - 0.05 + i * 0.05)));
+    el.style.opacity = k; el.style.visibility = k <= 0.001 ? 'hidden' : 'visible';
+    el.style.transform = `translateX(${(1 - k) * (t < T.lema - 0.5 ? 120 : -120)}px)`;
+    const ok = el.querySelector('.ok'), kc = prog(t, a + 0.4, a + 0.75);
+    ok.style.transform = `scale(${kc <= 0 ? 0 : easeBack(kc)})`;
+    const on = kc > 0.5;
+    el.style.borderColor = on ? 'rgba(139,92,246,.8)' : '#2a2540';
+    el.style.boxShadow = on ? '0 0 50px rgba(139,92,246,.25)' : 'none';
+  });
+
+  // lema
+  show($('l1'), vida(t, T.lema + 0.1, T.cierre - 0.5));
+  show($('l2'), vida(t, T.lema + 0.6, T.cierre - 0.5));
+  show($('l3'), vida(t, T.lema + 1.2, T.cierre - 0.5));
+
+  // cierre con la marca
+  ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'].forEach((id, i) => show($(id), vida(t, T.cierre + 0.2 + i * 0.22, 99), 40, id === 'c6' ? 0.9 + 0.1 * easeBack(prog(t, T.cierre + 1.3, T.cierre + 1.75)) : null));
+};
+
+const fuentes = ['400 20px Inter', '600 20px Inter', '700 20px Inter', '400 20px Mono', '700 20px Mono'].map((f) => document.fonts.load(f));
+Promise.all(fuentes).then(() => {
+  window.READY = true;
+  if (!new URLSearchParams(location.search).has('capture')) {
+    const t0 = performance.now();
+    const loop = () => { window.renderFrame(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+    loop();
+  }
+});
+</script>
+</body>
+</html>
