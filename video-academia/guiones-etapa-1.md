@@ -2,7 +2,7 @@
 
 > Sin fechas y sin Meta Business. El video lleva a la encuesta «¿Qué te gustaría llevarte?» (davidespanol.com/campus/armar, link en la bio). Así no se graba ningún curso que nadie haya pedido.
 
-## Idea 1 · «Se está armando» (36 s, 3D) · producido
+## Idea 1 · «Se está armando» (39 s, 3D) · producido
 
 `video-sistemas/out/corto-academia-se-esta-armando-vertical.mp4` · código en `video-sistemas/src/academia1.js` · efectos en `video-sistemas/audio/efectos-academia1.txt`
 
@@ -18,8 +18,8 @@
 | 15,8–19,8 | Pantalla de videollamada con «EN VIVO» | 04 / 06 · Encuentros en vivo · Traés tus dudas y tu caso. |
 | 19,8–23,8 | Certificado en atril («Tu nombre») y sello que baja girando | 05 / 06 · Certificado · Cuando terminás el curso. |
 | 23,8–28,4 | Líneas de luz unen todo al campus; las pantallas se llenan con pedidos marcados EJEMPLO: Agenda de turnos · Bot de WhatsApp · Seguimiento de clientes · Presupuestador | 06 / 06 · ¿Qué te gustaría llevarte? · Las clases las elegís vos. (Ejemplos) |
-| 28,4–31,6 | Lema | Lo que más me pidan es lo primero que armo. / Contame qué querés llevarte · Son dos minutos · Link en la bio |
-| 31,6–36,0 | Cierre | Software · Data · Automation / David Español / Academia · Aprendé a trabajar con IA / davidespanol.com / davidespanol.com/campus/armar |
+| 28,4–34,4 | Lema y llamado (grande, en violeta, unos 5 s en pantalla) | Lo que más me pidan es lo primero que armo. / Contame qué querés llevarte · Son dos minutos · Link en la bio |
+| 34,4–39,0 | Cierre | Software · Data · Automation / David Español / Academia · Aprendé a trabajar con IA / davidespanol.com / davidespanol.com/campus/armar |
 
 Los cuatro pedidos son opciones de la encuesta, puestos como ejemplo: no son resultados.
 

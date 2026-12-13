@@ -6,8 +6,8 @@ import {
   prog, easeOut, easeOutBack, clamp01, lerp, C, SANS, MONO, iniciar,
 } from './motor.js';
 
-const DURATION = 36;
-const T = { campus: 3.8, clases: 7.8, entregables: 11.8, encuentros: 15.8, certificado: 19.8, pedidos: 23.8, flow: 27.6, tags: 99, end: 28.4, brand: 31.6 };
+const DURATION = 39;
+const T = { campus: 3.8, clases: 7.8, entregables: 11.8, encuentros: 15.8, certificado: 19.8, pedidos: 23.8, flow: 27.6, tags: 99, end: 28.4, brand: 34.4 };
 const VIOLETA = 0x8b5cf6, LILA = 0xc4b5fd;
 base(0, 1.0);
 
@@ -17,6 +17,16 @@ base(0, 1.0);
   b.style.background = '#8b5cf6'; b.style.color = '#fff';
   document.getElementById('stage').appendChild(b);
   updaters.push((t) => { b.style.opacity = Math.min(clamp01((t - 0.2) / 0.5), 1 - prog(t, T.end - 0.4, 0.5)); });
+}
+
+// Llamado del cierre más grande y en color, para que se lea bien
+{
+  const st = document.createElement('style');
+  st.textContent = `.vertical #end .serv { font-size: 54px; line-height: 1.5; margin-top: 10px; }
+    .vertical #end .serv em { font-style: normal; color: #f5f3ff; font-weight: 600; }
+    .vertical #end .serv em:first-child { color: #c4b5fd; font-weight: 700; font-size: 62px; }
+    .vertical #end .serv em:last-child { display: inline-block; margin-top: 18px; padding: 14px 40px; border-radius: 999px; background: #8b5cf6; color: #fff; font-weight: 700; }`;
+  document.head.appendChild(st);
 }
 
 // ---------- 01 · Tu campus: el logo de cuatro cuadrados sobre un pedestal ----------
