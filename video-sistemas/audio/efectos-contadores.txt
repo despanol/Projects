@@ -1,0 +1,20 @@
+# archivo   volumen_dB   segundos (siguen la línea de tiempo T de src/contadores.js)
+whoosh      -14  0.0
+page-turn   -19  0.3 0.66 1.02 1.38 1.74 2.1 2.46 2.82 3.18
+ding        -18  4.0
+page-turn   -18  4.4 4.8 5.2 5.6
+whoosh      -15  8.0
+switch      -11  9.2 9.5 9.8 10.1 10.4 10.7
+ding        -17  9.8
+whoosh      -16  12.0
+ding        -15  13.0
+mouse-click -14  13.6
+whoosh      -16  16.0
+ding        -17  17.2 17.65 18.1
+whoosh      -14  20.0
+switch      -8   20.8
+ding        -16  22.4
+whoosh      -14  24.0
+mouse-click -16  24.8 24.92 25.04 25.16
+whoosh      -14  26.0 30.0
+ding        -13  30.8

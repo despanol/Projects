@@ -232,7 +232,7 @@ export function iniciar({ DURATION, T, STEPS, CAM_H, CAM_V, gancho, cierre }) {
     <div class="serv">${cierre.servicios.map((x) => `<em>${x}</em>`).join('<span>·</span>')}</div></div>
     <div class="blk b"><div class="marca">${MARCA.lineas.join('<span>·</span>')}</div>
     <div class="nombre">${MARCA.nombre}</div><div class="rol">${MARCA.rol}</div>
-    <div class="web">${MARCA.web}<i>→</i></div></div>`;
+    <div class="web">${MARCA.web}<i>→</i></div>${cierre.cta ? `<div class="cta">${cierre.cta}</div>` : ''}</div>`;
   const pipEls = [...document.querySelectorAll('#pips .pip i')], pipLbl = document.querySelector('#pips .lbl');
   const endA = document.querySelector('#end .a'), kidsA = [...endA.children], kidsB = [...document.querySelectorAll('#end .b > *')];
 
