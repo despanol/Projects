@@ -43,7 +43,9 @@ davidespanol.com
 
 ---
 
-## Idea 2 · «Por qué armo una academia» (34 s, texto animado) · guion para aprobar
+## Idea 2 · «Por qué armo una academia» (35 s, texto animado) · producido
+
+`video-academia/out/reel-por-que-armo-una-academia.mp4` · página `video-academia/porque.html` · efectos `video-academia/audio/efectos-porque.txt` · `node render.mjs --video porque`
 
 Se hace con la plantilla de `video-academia`: fondo violeta oscuro, títulos en JetBrains Mono, logo arriba y sin celular. Es solo texto animado: no lleva grabación ni cámara.
 
@@ -61,7 +63,7 @@ Se hace con la plantilla de `video-academia`: fondo violeta oscuro, títulos en 
 | 18,0–23,0 | Entra la tarjeta de la Academia (como las del reel) | POR ESO ARMO LA ACADEMIA · Para que crezcas con IA en tu trabajo. / En cada curso te llevás **algo armado y listo para usar.** | switch · ding |
 | 23,0–27,0 | Lema grande al centro | Armo sistemas para empresas. / Y ahora te enseño a armar **los tuyos** con IA. | whoosh |
 | 27,0–31,0 | Llamado (grande, unos 4 s en pantalla, como en el video 1) | Contame qué querés llevarte / Son dos minutos / **Link en la bio** | ding |
-| 31,0–34,0 | Cierre de marca | SOFTWARE · DATA · AUTOMATION / David Español / ACADEMIA / Aprendé a trabajar con IA / davidespanol.com | whoosh · ding |
+| 31,0–35,0 | Cierre de marca | SOFTWARE · DATA · AUTOMATION / David Español / ACADEMIA / Aprendé a trabajar con IA / davidespanol.com | whoosh · ding |
 
 Sin años exactos, sin nombres de clientes y sin cifras: todo sale de lo que contaste.
 

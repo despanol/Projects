@@ -15,7 +15,7 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i < 0 ? null : args[i + 1] ?? true; };
 const VERT = true, SUF = '', VIDEO = opt('--video') || 'academia';
-const NOMBRES = { academia: 'reel-academia', inicios: 'reel-inicios-de-claude' };
+const NOMBRES = { academia: 'reel-academia', inicios: 'reel-inicios-de-claude', porque: 'reel-por-que-armo-una-academia' };
 const PAGINA = VIDEO === 'academia' ? 'index.html' : `${VIDEO}.html`;
 const FPS = 30, WORKERS = Number(opt('--workers') || 4);
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };

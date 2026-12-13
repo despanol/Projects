@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel Por qué armo una academia · David Español Academia</title>
+<!--
+  Idea 2 de la campaña: «Por qué armo una academia» (35 s, 1080x1920). Solo texto animado, sin grabación ni foto.
+  Dato central: lo que antes solo podía armar una empresa grande, hoy lo podés armar vos con IA.
+  Sin años, sin nombres de clientes y sin cifras.
+  Render: node render.mjs --video porque
+-->
+<style>
+@font-face { font-family: Inter; font-weight: 400; src: url(fonts/inter-latin-400-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 500; src: url(fonts/inter-latin-500-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 700; src: url(fonts/inter-latin-700-normal.woff2); }
+@font-face { font-family: Mono; font-weight: 400; src: url(fonts/jetbrains-mono-latin-400-normal.woff2); }
+@font-face { font-family: Mono; font-weight: 700; src: url(fonts/jetbrains-mono-latin-700-normal.woff2); }
+:root { --bg: #0c0a14; --violeta: #8b5cf6; --lila: #c4b5fd; --turquesa: #22d3ee; --texto: #f5f3ff; --gris: #a9a3c2; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { font-family: Inter, sans-serif; color: var(--texto); position: relative; }
+.abs { position: absolute; }
+#fondo { inset: 0; }
+#marca { left: 64px; top: 64px; display: flex; align-items: center; gap: 16px; font-family: Mono; font-size: 26px; letter-spacing: .02em; }
+#marca .logo { display: grid; grid-template-columns: 18px 18px; gap: 4px; }
+#marca .logo i { width: 18px; height: 18px; background: var(--texto); display: block; }
+#marca .logo i:nth-child(4) { background: var(--violeta); }
+#marca small { display: block; font-size: 17px; letter-spacing: .3em; color: var(--lila); }
+.centro { left: 80px; right: 80px; top: 0; height: 1920px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+em { font-style: normal; color: var(--violeta); }
+/* gancho */
+.g-a { font-family: Mono; font-weight: 700; font-size: 62px; line-height: 1.2; color: var(--gris); }
+.g-b { font-family: Mono; font-weight: 700; font-size: 96px; line-height: 1.1; margin-top: 14px; color: var(--texto); }
+.g-c { font-family: Mono; font-weight: 700; font-size: 62px; line-height: 1.2; color: var(--gris); margin-top: 70px; }
+.g-d { font-family: Mono; font-weight: 700; font-size: 170px; line-height: 1; margin-top: 10px; color: var(--violeta); }
+/* nombre */
+.term { font-family: Mono; font-weight: 700; font-size: 78px; line-height: 1.15; }
+.term .pr { color: var(--turquesa); }
+.term .cur { display: inline-block; width: 40px; height: 76px; background: var(--violeta); vertical-align: -10px; margin-left: 6px; }
+.chips { margin-top: 70px; display: flex; flex-direction: column; gap: 26px; align-items: center; }
+.chipr { font-family: Mono; font-weight: 700; font-size: 44px; padding: 20px 44px; border-radius: 999px; border: 3px solid rgba(139,92,246,.7); background: rgba(139,92,246,.14); color: var(--lila); }
+/* rótulos */
+.rotulo { left: 80px; right: 80px; top: 230px; }
+.rotulo .kick { font-family: Mono; font-size: 30px; letter-spacing: .18em; color: var(--turquesa); margin-bottom: 22px; }
+.rotulo h2 { font-family: Mono; font-weight: 700; font-size: 64px; line-height: 1.14; }
+/* sistemas */
+#sist { left: 80px; right: 80px; top: 720px; display: flex; flex-direction: column; gap: 34px; }
+.sis { position: relative; height: 210px; border-radius: 32px; background: #16131f; border: 2px solid #2a2540; display: flex; align-items: center; padding: 0 40px; gap: 34px; }
+.sis .ic { width: 120px; height: 120px; border-radius: 28px; background: #221c38; display: flex; align-items: center; justify-content: center; flex: none; }
+.sis .ic svg { width: 70px; height: 70px; }
+.sis .tx { font-family: Mono; font-weight: 700; font-size: 44px; line-height: 1.15; flex: 1; }
+.sis .badge { position: absolute; right: 30px; top: -26px; display: flex; align-items: center; gap: 12px; padding: 10px 22px 10px 16px; border-radius: 999px;
+  background: #2a2540; color: var(--gris); font-family: Mono; font-weight: 700; font-size: 26px; white-space: nowrap; }
+.sis .badge svg { width: 34px; height: 34px; overflow: visible; }
+.sis .badge.vos { background: var(--violeta); color: #fff; }
+/* academia */
+#acad { left: 80px; right: 80px; top: 820px; border-radius: 40px; padding: 60px 56px; background: #16131f; border: 3px solid rgba(139,92,246,.8); box-shadow: 0 0 80px rgba(139,92,246,.25); }
+#acad .top { display: flex; align-items: center; gap: 26px; }
+#acad .logo { display: grid; grid-template-columns: 40px 40px; gap: 8px; }
+#acad .logo i { width: 40px; height: 40px; background: var(--texto); display: block; }
+#acad .logo i:nth-child(4) { background: var(--violeta); }
+#acad .nm { font-family: Mono; font-weight: 700; font-size: 50px; line-height: 1.05; }
+#acad .nm small { display: block; font-size: 26px; letter-spacing: .4em; color: var(--lila); margin-top: 8px; }
+#acad .msg { margin-top: 54px; font-size: 46px; line-height: 1.32; color: var(--gris); }
+#acad .msg b { color: var(--texto); font-weight: 700; }
+/* lema, llamado y cierre */
+.lema1 { font-family: Mono; font-weight: 700; font-size: 72px; line-height: 1.15; color: var(--gris); }
+.lema2 { font-family: Mono; font-weight: 700; font-size: 80px; line-height: 1.12; margin-top: 40px; }
+.cta1 { font-family: Inter; font-weight: 700; font-size: 74px; line-height: 1.15; color: var(--lila); }
+.cta2 { font-weight: 600; font-size: 56px; margin-top: 30px; }
+.cta3 { margin-top: 60px; font-weight: 700; font-size: 60px; padding: 26px 64px; border-radius: 999px; background: var(--violeta); color: #fff; }
+.lineas { font-family: Mono; font-size: 30px; letter-spacing: .28em; color: var(--lila); }
+.nombre { font-family: Mono; font-weight: 700; font-size: 104px; line-height: 1.05; margin-top: 40px; }
+.acad2 { font-family: Mono; font-size: 40px; letter-spacing: .5em; color: var(--violeta); margin-top: 18px; padding-left: .5em; }
+.rol { font-size: 38px; color: var(--gris); margin-top: 54px; }
+.web { margin-top: 70px; font-family: Mono; font-weight: 700; font-size: 44px; padding: 26px 54px; border-radius: 60px; background: var(--violeta); color: #fff; }
+.raya { width: 120px; height: 6px; background: var(--turquesa); margin-top: 50px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<canvas id="fondo" class="abs" width="1080" height="1920"></canvas>
+<div id="marca" class="abs"><span class="logo"><i></i><i></i><i></i><i></i></span><span>david español<small>ACADEMIA</small></span></div>
+
+<div class="abs centro">
+  <div class="g-a" id="ga">Lo que antes solo podía armar</div>
+  <div class="g-b" id="gb">una empresa grande,</div>
+  <div class="g-c" id="gc">hoy lo podés armar</div>
+  <div class="g-d" id="gd">vos.</div>
+</div>
+
+<div class="abs centro" id="quien">
+  <div class="term"><span class="pr">&gt; </span><span id="tipeo"></span><span class="cur" id="cur"></span></div>
+  <div class="chips">
+    <div class="chipr" id="ch0">Programador</div>
+    <div class="chipr" id="ch1">Analista</div>
+    <div class="chipr" id="ch2">Científico de datos</div>
+  </div>
+</div>
+
+<div class="abs rotulo" id="r1"><div class="kick">TODOS LOS DÍAS</div><h2>Armo sistemas para bancos y empresas.</h2></div>
+<div class="abs rotulo" id="r2"><div class="kick">ANTES</div><h2>Hacía falta un <em>equipo grande.</em></h2></div>
+<div class="abs rotulo" id="r3"><div class="kick">HOY</div><h2>Con la IA, lo podés armar <em>vos.</em></h2></div>
+<div id="sist" class="abs"></div>
+
+<div class="abs rotulo" id="r4"><div class="kick">POR ESO ARMO LA ACADEMIA</div><h2>Para que crezcas con IA en tu trabajo.</h2></div>
+<div id="acad" class="abs">
+  <div class="top"><span class="logo"><i></i><i></i><i></i><i></i></span><div class="nm">David Español<small>ACADEMIA</small></div></div>
+  <div class="msg">En cada curso te llevás <b>algo armado y listo para usar.</b></div>
+</div>
+
+<div class="abs centro">
+  <div class="lema1" id="l1">Armo sistemas para empresas.</div>
+  <div class="lema2" id="l2">Y ahora te enseño a armar <em>los tuyos</em> con IA.</div>
+</div>
+
+<div class="abs centro">
+  <div class="cta1" id="k1">Contame qué querés llevarte</div>
+  <div class="cta2" id="k2">Son dos minutos</div>
+  <div class="cta3" id="k3">Link en la bio</div>
+</div>
+
+<div class="abs centro">
+  <div class="lineas" id="c1">SOFTWARE · DATA · AUTOMATION</div>
+  <div class="nombre" id="c2">David Español</div>
+  <div class="acad2" id="c3">ACADEMIA</div>
+  <div class="raya" id="c4"></div>
+  <div class="rol" id="c5">Aprendé a trabajar con IA</div>
+  <div class="web" id="c6">davidespanol.com</div>
+</div>
+
+<script>
+const DURATION = 35;
+window.DURATION = DURATION;
+const $ = (id) => document.getElementById(id);
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const prog = (t, a, b) => clamp01((t - a) / (b - a));
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeInOut = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeBack = (x) => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const vida = (t, a, b, d = .45) => Math.min(easeOut(prog(t, a, a + d)), 1 - easeInOut(prog(t, b, b + d)));
+const show = (el, k, dy = 40, extra = '') => {
+  el.style.opacity = k;
+  el.style.transform = `translateY(${(1 - k) * dy}px) ${extra}`;
+  el.style.visibility = k <= 0.001 ? 'hidden' : 'visible';
+};
+
+// Línea de tiempo (segundos)
+const T = { quien: 3.5, sistemas: 8.0, candado: 13.0, hoy: 15.0, acad: 18.0, lema: 23.0, cta: 27.0, cierre: 31.0 };
+
+// ---------- sistemas ----------
+const IC = {
+  auto: '<svg viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>',
+  datos: '<svg viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2.5"/><path d="M3 9h18M3 14.5h18M9.5 9v11.5"/></svg>',
+  decidir: '<svg viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h17"/><path d="M5 16l4.5-5 3.5 3 6-7"/><path d="M15 7h4v4"/></svg>',
+};
+const SIS = [['auto', 'Automatizar tareas'], ['datos', 'Ordenar sus datos'], ['decidir', 'Decidir con números']];
+const candado = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="11" width="15" height="10" rx="2.2"/><path class="arco" d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
+$('sist').innerHTML = SIS.map(([ic, tx]) => `<div class="sis"><div class="ic">${IC[ic]}</div><div class="tx">${tx}</div>
+  <div class="badge">${candado}<span>Equipo grande</span></div></div>`).join('');
+const sisEls = [...document.querySelectorAll('.sis')];
+
+// ---------- fondo (igual al reel de la academia) ----------
+const fctx = $('fondo').getContext('2d');
+const azar = (s) => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let x = Math.imul(s ^ s >>> 15, 1 | s); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
+const r = azar(23);
+const PUNTOS = Array.from({ length: 70 }, () => ({ x: r() * 1080, y: r() * 1920, v: 10 + r() * 30, s: 1.5 + r() * 2.5, c: r() < .5 ? '139,92,246' : '34,211,238', a: .15 + r() * .35 }));
+const fondo = (t) => {
+  fctx.fillStyle = '#0c0a14'; fctx.fillRect(0, 0, 1080, 1920);
+  const gx = 540 + Math.sin(t * .3) * 160, gy = 900 + Math.cos(t * .23) * 260;
+  let g = fctx.createRadialGradient(gx, gy, 0, gx, gy, 900);
+  g.addColorStop(0, 'rgba(139,92,246,.22)'); g.addColorStop(1, 'rgba(139,92,246,0)');
+  fctx.fillStyle = g; fctx.fillRect(0, 0, 1080, 1920);
+  g = fctx.createRadialGradient(1000, 1800, 0, 1000, 1800, 700);
+  g.addColorStop(0, 'rgba(34,211,238,.12)'); g.addColorStop(1, 'rgba(34,211,238,0)');
+  fctx.fillStyle = g; fctx.fillRect(0, 0, 1080, 1920);
+  fctx.strokeStyle = 'rgba(255,255,255,.035)'; fctx.lineWidth = 1;
+  const off = (t * 12) % 60;
+  for (let x = 0; x <= 1080; x += 60) { fctx.beginPath(); fctx.moveTo(x + .5, 0); fctx.lineTo(x + .5, 1920); fctx.stroke(); }
+  for (let y = -60; y <= 1920; y += 60) { fctx.beginPath(); fctx.moveTo(0, y + off + .5); fctx.lineTo(1080, y + off + .5); fctx.stroke(); }
+  for (const p of PUNTOS) {
+    const y = ((p.y - t * p.v) % 1920 + 1920) % 1920;
+    fctx.fillStyle = `rgba(${p.c},${p.a})`; fctx.beginPath(); fctx.arc(p.x, y, p.s, 0, 7); fctx.fill();
+  }
+};
+
+const NOMBRE = 'Soy David Español.';
+
+// ---------- cuadro ----------
+window.renderFrame = (t) => {
+  fondo(t);
+  show($('marca'), vida(t, 0.2, T.cierre - 0.6), 0);
+
+  // gancho: «una empresa grande» se achica y se apaga; «vos» entra grande
+  const fin0 = T.quien - 0.35;
+  show($('ga'), vida(t, 0.1, fin0), 40);
+  const kEmp = prog(t, 1.5, 2.1);
+  show($('gb'), vida(t, 0.4, fin0), 40, `scale(${1 - 0.35 * easeInOut(kEmp)})`);
+  $('gb').style.color = kEmp > 0.5 ? '#6f6888' : '#f5f3ff';
+  show($('gc'), vida(t, 1.5, fin0), 40);
+  const kv = prog(t, 2.0, 2.45);
+  show($('gd'), Math.min(kv > 0 ? 1 : 0, 1 - easeInOut(prog(t, fin0, fin0 + .45))), 0, `scale(${kv > 0 ? easeBack(kv) : 0})`);
+
+  // quién soy: tipeo en terminal y tres chips
+  const kq = vida(t, T.quien, T.sistemas - 0.4);
+  show($('quien'), kq, 30);
+  const n = Math.floor(NOMBRE.length * prog(t, T.quien + 0.3, T.quien + 1.6));
+  $('tipeo').textContent = NOMBRE.slice(0, n);
+  $('cur').style.opacity = Math.floor(t * 2.5) % 2 || n < NOMBRE.length ? 1 : 0;
+  [0, 1, 2].forEach((i) => { const a = T.quien + 1.9 + i * 0.5; show($(`ch${i}`), easeOut(prog(t, a, a + 0.4)), 0, `scale(${prog(t, a, a + 0.4) > 0 ? easeBack(prog(t, a, a + 0.4)) : 0})`); });
+
+  // sistemas con candado «Equipo grande» que se abre y pasa a «Vos + IA»
+  show($('r1'), vida(t, T.sistemas + 0.1, T.candado - 0.35));
+  show($('r2'), vida(t, T.candado + 0.1, T.hoy - 0.35));
+  show($('r3'), vida(t, T.hoy + 0.1, T.acad - 0.35));
+  sisEls.forEach((el, i) => {
+    const a = T.sistemas + 0.6 + i * 0.5;
+    const k = Math.min(easeOut(prog(t, a, a + 0.5)), 1 - easeInOut(prog(t, T.acad - 0.5 + i * 0.06, T.acad - 0.05 + i * 0.06)));
+    el.style.opacity = k; el.style.visibility = k <= 0.001 ? 'hidden' : 'visible';
+    el.style.transform = `translateX(${(1 - k) * (t < T.acad - 0.6 ? 140 : -140)}px)`;
+    const b = el.querySelector('.badge'), arco = el.querySelector('.arco'), sp = b.querySelector('span');
+    const kb = prog(t, T.candado + 0.4 + i * 0.25, T.candado + 0.8 + i * 0.25);
+    b.style.opacity = kb; b.style.transform = `scale(${kb > 0 ? easeBack(kb) : 0})`;
+    const ko = prog(t, T.hoy + 0.5 + i * 0.35, T.hoy + 0.85 + i * 0.35);
+    arco.style.transformOrigin = '16px 11px';
+    arco.style.transform = `translateY(${-3 * easeOut(ko)}px) rotate(${-35 * easeOut(ko)}deg)`;
+    const abierto = ko >= 1;
+    b.classList.toggle('vos', abierto);
+    sp.textContent = abierto ? 'Vos + IA' : 'Equipo grande';
+    el.style.borderColor = abierto ? 'rgba(139,92,246,.8)' : '#2a2540';
+    el.style.boxShadow = abierto ? '0 0 50px rgba(139,92,246,.22)' : 'none';
+  });
+
+  // academia
+  show($('r4'), vida(t, T.acad + 0.1, T.lema - 0.4));
+  const ka = vida(t, T.acad + 0.6, T.lema - 0.4, 0.55);
+  show($('acad'), ka, 60, `scale(${0.94 + 0.06 * ka})`);
+
+  // lema
+  show($('l1'), vida(t, T.lema + 0.1, T.cta - 0.4));
+  show($('l2'), vida(t, T.lema + 0.8, T.cta - 0.4));
+
+  // llamado a la encuesta
+  show($('k1'), vida(t, T.cta + 0.1, T.cierre - 0.4));
+  show($('k2'), vida(t, T.cta + 0.5, T.cierre - 0.4));
+  const kk = prog(t, T.cta + 0.9, T.cta + 1.35);
+  show($('k3'), Math.min(kk > 0 ? 1 : 0, 1 - easeInOut(prog(t, T.cierre - 0.4, T.cierre + 0.05))), 0, `scale(${kk > 0 ? easeBack(kk) : 0})`);
+
+  // cierre con la marca
+  ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'].forEach((id, i) => show($(id), vida(t, T.cierre + 0.2 + i * 0.22, 99), 40, id === 'c6' ? `scale(${0.9 + 0.1 * easeBack(prog(t, T.cierre + 1.3, T.cierre + 1.75))})` : ''));
+};
+
+const fuentes = ['400 20px Inter', '600 20px Inter', '700 20px Inter', '400 20px Mono', '700 20px Mono'].map((f) => document.fonts.load(f));
+Promise.all(fuentes).then(() => {
+  window.READY = true;
+  if (!new URLSearchParams(location.search).has('capture')) {
+    const t0 = performance.now();
+    const loop = () => { window.renderFrame(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+    loop();
+  }
+});
+</script>
+</body>
+</html>
