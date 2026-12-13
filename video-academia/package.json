@@ -1,0 +1,9 @@
+{
+  "name": "video-academia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "node render.mjs --serve",
+    "render": "node render.mjs"
+  }
+}
