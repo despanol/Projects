@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel No tengo tiempo · David Español Academia</title>
+<!--
+  Idea 14 de la campaña: objeción «No tengo tiempo» (34 s, 1080x1920). Solo texto animado, sin grabación ni foto.
+  Las tareas y la semana son de ejemplo; los entregables de Inicios y «Tu rutina semanal con IA» son los del campus.
+  Sin cifras de horas ni minutos. Render: node render.mjs --video tiempo
+-->
+<style>
+@font-face { font-family: Inter; font-weight: 400; src: url(fonts/inter-latin-400-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 500; src: url(fonts/inter-latin-500-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 700; src: url(fonts/inter-latin-700-normal.woff2); }
+@font-face { font-family: Mono; font-weight: 400; src: url(fonts/jetbrains-mono-latin-400-normal.woff2); }
+@font-face { font-family: Mono; font-weight: 700; src: url(fonts/jetbrains-mono-latin-700-normal.woff2); }
+:root { --bg: #0c0a14; --violeta: #8b5cf6; --lila: #c4b5fd; --turquesa: #22d3ee; --texto: #f5f3ff; --gris: #a9a3c2; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { font-family: Inter, sans-serif; color: var(--texto); position: relative; }
+.abs { position: absolute; }
+#fondo { inset: 0; }
+#marca { left: 64px; top: 64px; display: flex; align-items: center; gap: 16px; font-family: Mono; font-size: 26px; letter-spacing: .02em; }
+#marca .logo { display: grid; grid-template-columns: 18px 18px; gap: 4px; }
+#marca .logo i { width: 18px; height: 18px; background: var(--texto); display: block; }
+#marca .logo i:nth-child(4) { background: var(--violeta); }
+#marca small { display: block; font-size: 17px; letter-spacing: .3em; color: var(--lila); }
+.centro { left: 80px; right: 80px; top: 0; height: 1920px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+em { font-style: normal; color: var(--violeta); }
+/* gancho */
+.burb { font-family: Inter; font-weight: 600; font-size: 60px; line-height: 1.25; background: #221c38; color: var(--texto); padding: 40px 54px; border-radius: 44px 44px 44px 12px; max-width: 900px; }
+.resp { font-family: Mono; font-weight: 700; font-size: 104px; line-height: 1.1; color: var(--violeta); margin-top: 90px; }
+#reloj { left: 290px; top: 1250px; width: 500px; height: 500px; opacity: .18; }
+/* rótulos */
+.rotulo { left: 80px; right: 80px; top: 230px; }
+.rotulo .kick { font-family: Mono; font-size: 30px; letter-spacing: .18em; color: var(--turquesa); margin-bottom: 22px; }
+.rotulo h2 { font-family: Mono; font-weight: 700; font-size: 64px; line-height: 1.14; }
+/* tareas */
+#tareas { left: 80px; right: 80px; top: 760px; display: flex; flex-direction: column; gap: 34px; }
+.tar { position: relative; height: 190px; border-radius: 32px; background: #16131f; border: 2px solid #2a2540; display: flex; align-items: center; padding: 0 40px; gap: 34px; }
+.tar .box { width: 70px; height: 70px; border-radius: 16px; border: 5px solid #6f6888; flex: none; }
+.tar .tx { font-family: Mono; font-weight: 700; font-size: 42px; line-height: 1.15; }
+.ej { position: absolute; right: 30px; top: -22px; padding: 8px 20px; border-radius: 999px; background: #2a2540; color: var(--turquesa); font-family: Mono; font-weight: 700; font-size: 24px; letter-spacing: .12em; }
+/* clases */
+#clases { left: 80px; right: 80px; top: 760px; display: flex; flex-direction: column; gap: 26px; }
+.cl { display: flex; align-items: center; gap: 30px; height: 150px; border-radius: 28px; background: #16131f; border: 2px solid #2a2540; padding: 0 36px; }
+.cl .n { font-family: Mono; font-weight: 700; font-size: 34px; color: var(--turquesa); width: 70px; }
+.cl .e { font-size: 40px; font-weight: 600; flex: 1; }
+.cl .ok { width: 64px; height: 64px; border-radius: 50%; background: var(--violeta); display: flex; align-items: center; justify-content: center; flex: none; }
+.cl .ok svg { width: 34px; height: 34px; }
+/* semana */
+#semana { left: 60px; right: 60px; top: 720px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.dia { height: 760px; border-radius: 24px; background: #16131f; border: 2px solid #2a2540; padding: 18px 12px; position: relative; }
+.dia .d { font-family: Mono; font-weight: 700; font-size: 30px; color: var(--gris); text-align: center; margin-bottom: 18px; }
+.pend { position: absolute; left: 8px; right: 8px; border-radius: 14px; background: #2a2540; color: var(--texto); font-size: 30px; font-weight: 700; line-height: 1.15; padding: 18px 10px; text-align: center; }
+.pend::after { content: ''; position: absolute; left: 8px; right: calc(8px + (1 - var(--k, 0)) * (100% - 16px)); top: 50%; height: 4px; background: var(--violeta); }
+#rutina { left: 92px; right: 92px; top: 1290px; height: 150px; border-radius: 24px; background: var(--violeta); display: flex; align-items: center; justify-content: center; gap: 20px;
+  font-family: Mono; font-weight: 700; font-size: 46px; color: #fff; box-shadow: 0 0 80px rgba(139,92,246,.45); }
+/* lema, llamado y cierre */
+.lema1 { font-family: Mono; font-weight: 700; font-size: 76px; line-height: 1.15; color: var(--gris); }
+.lema2 { font-family: Mono; font-weight: 700; font-size: 84px; line-height: 1.12; margin-top: 30px; }
+.cta1 { font-family: Inter; font-weight: 700; font-size: 72px; line-height: 1.15; color: var(--lila); }
+.cta2 { font-weight: 600; font-size: 56px; margin-top: 30px; }
+.cta3 { margin-top: 60px; font-weight: 700; font-size: 60px; padding: 26px 64px; border-radius: 999px; background: var(--violeta); color: #fff; }
+.lineas { font-family: Mono; font-size: 30px; letter-spacing: .28em; color: var(--lila); }
+.nombre { font-family: Mono; font-weight: 700; font-size: 104px; line-height: 1.05; margin-top: 40px; }
+.acad2 { font-family: Mono; font-size: 40px; letter-spacing: .5em; color: var(--violeta); margin-top: 18px; padding-left: .5em; }
+.rol { font-size: 38px; color: var(--gris); margin-top: 54px; }
+.web { margin-top: 70px; font-family: Mono; font-weight: 700; font-size: 44px; padding: 26px 54px; border-radius: 60px; background: var(--violeta); color: #fff; }
+.raya { width: 120px; height: 6px; background: var(--turquesa); margin-top: 50px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<canvas id="fondo" class="abs" width="1080" height="1920"></canvas>
+<div id="marca" class="abs"><span class="logo"><i></i><i></i><i></i><i></i></span><span>david español<small>ACADEMIA</small></span></div>
+
+<svg id="reloj" class="abs" viewBox="0 0 100 100" fill="none" stroke="#c4b5fd" stroke-linecap="round"><circle cx="50" cy="50" r="44" stroke-width="4"/>
+  <line id="mh" x1="50" y1="50" x2="50" y2="14" stroke-width="4"/><line id="hh" x1="50" y1="50" x2="50" y2="28" stroke-width="6"/></svg>
+<div class="abs centro">
+  <div class="burb" id="g1">“No tengo tiempo para un curso.”</div>
+  <div class="resp" id="g2">Justamente por eso.</div>
+</div>
+
+<div class="abs rotulo" id="r1"><div class="kick">LO QUE TE COME LA SEMANA</div><h2>Es lo que hacés a mano.</h2></div>
+<div id="tareas" class="abs"></div>
+
+<div class="abs rotulo" id="r2"><div class="kick">INICIOS DE CLAUDE</div><h2>4 clases cortas. Cada una termina en <em>algo que usás.</em></h2></div>
+<div id="clases" class="abs"></div>
+
+<div class="abs rotulo" id="r3"><div class="kick">CLAUDE PARA PROFESIONALES</div><h2>Y te llevás tu <em>rutina semanal con IA.</em></h2></div>
+<div id="semana" class="abs"></div><div class="ej abs" id="ejsem" style="top:690px;right:76px">EJEMPLO</div>
+<div id="rutina" class="abs">Tu rutina con IA ✓</div>
+
+<div class="abs centro">
+  <div class="lema1" id="l1">No es tiempo que gastás.</div>
+  <div class="lema2" id="l2">Es tiempo que <em>recuperás.</em></div>
+</div>
+
+<div class="abs centro">
+  <div class="cta1" id="k1">¿Qué tarea querés dejar de hacer a mano?</div>
+  <div class="cta2" id="k2">Contame, son dos minutos</div>
+  <div class="cta3" id="k3">Link en la bio</div>
+</div>
+
+<div class="abs centro">
+  <div class="lineas" id="c1">SOFTWARE · DATA · AUTOMATION</div>
+  <div class="nombre" id="c2">David Español</div>
+  <div class="acad2" id="c3">ACADEMIA</div>
+  <div class="raya" id="c4"></div>
+  <div class="rol" id="c5">Aprendé a trabajar con IA</div>
+  <div class="web" id="c6">davidespanol.com</div>
+</div>
+
+<script>
+const DURATION = 34;
+window.DURATION = DURATION;
+const $ = (id) => document.getElementById(id);
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const prog = (t, a, b) => clamp01((t - a) / (b - a));
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeInOut = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeBack = (x) => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const vida = (t, a, b, d = .45) => Math.min(easeOut(prog(t, a, a + d)), 1 - easeInOut(prog(t, b, b + d)));
+const show = (el, k, dy = 40, extra = '') => {
+  el.style.opacity = k;
+  el.style.transform = `translateY(${(1 - k) * dy}px) ${extra}`;
+  el.style.visibility = k <= 0.001 ? 'hidden' : 'visible';
+};
+const pop = (el, t, a, fin) => { const k = prog(t, a, a + 0.45); show(el, Math.min(k > 0 ? 1 : 0, 1 - easeInOut(prog(t, fin, fin + .45))), 0, `scale(${k > 0 ? easeBack(k) : 0})`); };
+
+// Línea de tiempo (segundos)
+const T = { tareas: 3.5, clases: 9.0, semana: 15.0, lema: 21.0, cta: 25.0, cierre: 30.0 };
+
+const check = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+// Tareas de ejemplo (las mismas en la semana)
+const TAREAS = ['Responder los mismos correos', 'Pasar facturas a una planilla', 'Armar el informe del mes'];
+$('tareas').innerHTML = TAREAS.map((x) => `<div class="tar"><div class="box"></div><div class="tx">${x}</div><div class="ej">EJEMPLO</div></div>`).join('');
+const tarEls = [...document.querySelectorAll('.tar')];
+// Entregables reales de Inicios de Claude (tabla lecciones del campus)
+const CLASES = ['Tu cuenta lista y tu primer pedido', 'Tu fórmula para pedir', 'Un documento real resuelto', 'Tu primer proyecto armado'];
+$('clases').innerHTML = CLASES.map((x, i) => `<div class="cl"><div class="n">0${i + 1}</div><div class="e">${x}</div><div class="ok">${check}</div></div>`).join('');
+const clEls = [...document.querySelectorAll('.cl')];
+// Semana: dónde cae cada tarea de ejemplo
+const DIAS = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE'];
+const PEND = [[0, 'Correos', 80], [1, 'Facturas', 250], [2, 'Correos', 80], [3, 'Facturas', 250], [4, 'Informe', 80], [0, 'Facturas', 420], [2, 'Informe', 420], [4, 'Correos', 300]];
+$('semana').innerHTML = DIAS.map((d, i) => `<div class="dia"><div class="d">${d}</div>${PEND.filter((p) => p[0] === i).map((p) => `<div class="pend" style="top:${p[2]}px">${p[1]}</div>`).join('')}</div>`).join('');
+const pendEls = [...document.querySelectorAll('.pend')];
+
+// ---------- fondo (igual al reel de la academia) ----------
+const fctx = $('fondo').getContext('2d');
+const azar = (s) => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let x = Math.imul(s ^ s >>> 15, 1 | s); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
+const r = azar(31);
+const PUNTOS = Array.from({ length: 70 }, () => ({ x: r() * 1080, y: r() * 1920, v: 10 + r() * 30, s: 1.5 + r() * 2.5, c: r() < .5 ? '139,92,246' : '34,211,238', a: .15 + r() * .35 }));
+const fondo = (t) => {
+  fctx.fillStyle = '#0c0a14'; fctx.fillRect(0, 0, 1080, 1920);
+  const gx = 540 + Math.sin(t * .3) * 160, gy = 900 + Math.cos(t * .23) * 260;
+  let g = fctx.createRadialGradient(gx, gy, 0, gx, gy, 900);
+  g.addColorStop(0, 'rgba(139,92,246,.22)'); g.addColorStop(1, 'rgba(139,92,246,0)');
+  fctx.fillStyle = g; fctx.fillRect(0, 0, 1080, 1920);
+  g = fctx.createRadialGradient(1000, 1800, 0, 1000, 1800, 700);
+  g.addColorStop(0, 'rgba(34,211,238,.12)'); g.addColorStop(1, 'rgba(34,211,238,0)');
+  fctx.fillStyle = g; fctx.fillRect(0, 0, 1080, 1920);
+  fctx.strokeStyle = 'rgba(255,255,255,.035)'; fctx.lineWidth = 1;
+  const off = (t * 12) % 60;
+  for (let x = 0; x <= 1080; x += 60) { fctx.beginPath(); fctx.moveTo(x + .5, 0); fctx.lineTo(x + .5, 1920); fctx.stroke(); }
+  for (let y = -60; y <= 1920; y += 60) { fctx.beginPath(); fctx.moveTo(0, y + off + .5); fctx.lineTo(1080, y + off + .5); fctx.stroke(); }
+  for (const p of PUNTOS) {
+    const y = ((p.y - t * p.v) % 1920 + 1920) % 1920;
+    fctx.fillStyle = `rgba(${p.c},${p.a})`; fctx.beginPath(); fctx.arc(p.x, y, p.s, 0, 7); fctx.fill();
+  }
+};
+
+
+// ---------- cuadro ----------
+window.renderFrame = (t) => {
+  fondo(t);
+  show($('marca'), vida(t, 0.2, T.cierre - 0.6), 0);
+
+  // gancho con reloj que gira rápido
+  const fin0 = T.tareas - 0.35;
+  show($('g1'), vida(t, 0.1, fin0), 40);
+  pop($('g2'), t, 1.6, fin0);
+  $('reloj').style.opacity = 0.18 * vida(t, 0, fin0);
+  $('mh').setAttribute('transform', `rotate(${t * 720} 50 50)`);
+  $('hh').setAttribute('transform', `rotate(${t * 60} 50 50)`);
+
+  // tareas a mano
+  show($('r1'), vida(t, T.tareas + 0.1, T.clases - 0.35));
+  tarEls.forEach((el, i) => {
+    const a = T.tareas + 0.7 + i * 0.5;
+    const k = Math.min(easeOut(prog(t, a, a + 0.5)), 1 - easeInOut(prog(t, T.clases - 0.5 + i * 0.06, T.clases - 0.05 + i * 0.06)));
+    el.style.opacity = k; el.style.visibility = k <= 0.001 ? 'hidden' : 'visible';
+    el.style.transform = `translateY(${(1 - k) * -60}px)`;
+  });
+
+  // 4 clases cortas
+  show($('r2'), vida(t, T.clases + 0.1, T.semana - 0.35));
+  clEls.forEach((el, i) => {
+    const a = T.clases + 0.7 + i * 0.45;
+    const k = Math.min(easeOut(prog(t, a, a + 0.45)), 1 - easeInOut(prog(t, T.semana - 0.5 + i * 0.05, T.semana - 0.05 + i * 0.05)));
+    el.style.opacity = k; el.style.visibility = k <= 0.001 ? 'hidden' : 'visible';
+    el.style.transform = `translateX(${(1 - k) * 120}px)`;
+    const kc = prog(t, a + 0.35, a + 0.7), ok = el.querySelector('.ok');
+    ok.style.transform = `scale(${kc > 0 ? easeBack(kc) : 0})`;
+    el.style.borderColor = kc > 0.5 ? 'rgba(139,92,246,.8)' : '#2a2540';
+  });
+
+  // semana: se tachan los pendientes y aparece la rutina
+  show($('r3'), vida(t, T.semana + 0.1, T.lema - 0.35));
+  show($('semana'), vida(t, T.semana + 0.4, T.lema - 0.35, 0.5), 60);
+  show($('ejsem'), vida(t, T.semana + 0.8, T.lema - 0.35), 0);
+  pendEls.forEach((el, i) => {
+    const a = T.semana + 1.4 + i * 0.3;
+    el.style.setProperty('--k', easeOut(prog(t, a, a + 0.3)));
+    el.style.opacity = 1 - 0.55 * prog(t, a + 0.3, a + 0.6);
+  });
+  const kr = prog(t, T.semana + 4.1, T.semana + 4.6);
+  show($('rutina'), Math.min(kr > 0 ? 1 : 0, 1 - easeInOut(prog(t, T.lema - 0.35, T.lema + 0.1))), 0, `scale(${kr > 0 ? easeBack(kr) : 0})`);
+
+  // lema
+  show($('l1'), vida(t, T.lema + 0.1, T.cta - 0.4));
+  show($('l2'), vida(t, T.lema + 0.8, T.cta - 0.4));
+
+  // llamado a la encuesta
+  show($('k1'), vida(t, T.cta + 0.1, T.cierre - 0.4));
+  show($('k2'), vida(t, T.cta + 0.6, T.cierre - 0.4));
+  pop($('k3'), t, T.cta + 1.0, T.cierre - 0.4);
+
+  // cierre con la marca
+  ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'].forEach((id, i) => show($(id), vida(t, T.cierre + 0.2 + i * 0.22, 99), 40, id === 'c6' ? `scale(${0.9 + 0.1 * easeBack(prog(t, T.cierre + 1.3, T.cierre + 1.75))})` : ''));
+};
+
+const fuentes = ['400 20px Inter', '600 20px Inter', '700 20px Inter', '400 20px Mono', '700 20px Mono'].map((f) => document.fonts.load(f));
+Promise.all(fuentes).then(() => {
+  window.READY = true;
+  if (!new URLSearchParams(location.search).has('capture')) {
+    const t0 = performance.now();
+    const loop = () => { window.renderFrame(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+    loop();
+  }
+});
+</script>
+</body>
+</html>

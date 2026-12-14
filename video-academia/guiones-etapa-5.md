@@ -39,7 +39,9 @@ davidespanol.com
 #claude #ia #inteligenciaartificial #sinprogramar #nocode #trabajoconIA #argentina
 ```
 
-## Idea 14 · «No tengo tiempo» (34 s) · guion para aprobar
+## Idea 14 · «No tengo tiempo» (34 s) · producido
+
+`video-academia/out/reel-no-tengo-tiempo.mp4` · página `video-academia/tiempo.html` · efectos `video-academia/audio/efectos-tiempo.txt` · `node render.mjs --video tiempo`
 
 **Gancho:** «“No tengo tiempo para un curso.” Justamente por eso.»
 **Lema:** «No es tiempo que gastás. Es tiempo que recuperás.»
