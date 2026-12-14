@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel No soy programador · David Español Academia</title>
+<!--
+  Idea 13 de la campaña: objeción «No soy programador» (34 s, 1080x1920). Solo texto animado, sin grabación ni foto.
+  El pedido del chat es de ejemplo; los entregables de Inicios son los del campus.
+  Render: node render.mjs --video programador
+-->
+<style>
+@font-face { font-family: Inter; font-weight: 400; src: url(fonts/inter-latin-400-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 500; src: url(fonts/inter-latin-500-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 700; src: url(fonts/inter-latin-700-normal.woff2); }
+@font-face { font-family: Mono; font-weight: 400; src: url(fonts/jetbrains-mono-latin-400-normal.woff2); }
+@font-face { font-family: Mono; font-weight: 700; src: url(fonts/jetbrains-mono-latin-700-normal.woff2); }
+:root { --bg: #0c0a14; --violeta: #8b5cf6; --lila: #c4b5fd; --turquesa: #22d3ee; --texto: #f5f3ff; --gris: #a9a3c2; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { font-family: Inter, sans-serif; color: var(--texto); position: relative; }
+.abs { position: absolute; }
+#fondo { inset: 0; }
+#marca { left: 64px; top: 64px; display: flex; align-items: center; gap: 16px; font-family: Mono; font-size: 26px; letter-spacing: .02em; }
+#marca .logo { display: grid; grid-template-columns: 18px 18px; gap: 4px; }
+#marca .logo i { width: 18px; height: 18px; background: var(--texto); display: block; }
+#marca .logo i:nth-child(4) { background: var(--violeta); }
+#marca small { display: block; font-size: 17px; letter-spacing: .3em; color: var(--lila); }
+.centro { left: 80px; right: 80px; top: 0; height: 1920px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+em { font-style: normal; color: var(--violeta); }
+/* gancho */
+.burb { font-family: Inter; font-weight: 600; font-size: 64px; line-height: 1.25; background: #221c38; color: var(--texto); padding: 40px 60px; border-radius: 44px 44px 44px 12px; }
+.sello { margin-top: 110px; white-space: nowrap; font-family: Mono; font-weight: 700; font-size: 92px; color: var(--violeta); border: 8px solid var(--violeta); border-radius: 26px; padding: 18px 46px; }
+/* rótulos */
+.rotulo { left: 80px; right: 80px; top: 230px; }
+.rotulo .kick { font-family: Mono; font-size: 30px; letter-spacing: .18em; color: var(--turquesa); margin-bottom: 22px; }
+.rotulo h2 { font-family: Mono; font-weight: 700; font-size: 64px; line-height: 1.14; }
+/* código tachado y chat */
+#codigo { left: 100px; right: 100px; top: 760px; white-space: nowrap; font-family: Mono; font-size: 30px; line-height: 1.5; color: #6f6888; background: #120f1c; border-radius: 26px; padding: 34px 40px; }
+#codigo .tacha { position: absolute; left: 20px; top: 50%; height: 8px; background: #ef4444; border-radius: 4px; }
+#chat { left: 80px; right: 80px; top: 760px; height: 760px; border-radius: 40px; background: #e9edf3; overflow: hidden; }
+#chat .bar { height: 110px; background: #1e293b; display: flex; align-items: center; gap: 22px; padding: 0 36px; font-family: Inter; font-weight: 700; font-size: 40px; color: #f1f5ff; }
+#chat .bar i { width: 46px; height: 46px; border-radius: 50%; background: #c4b5fd; display: block; }
+#chat .msg { position: absolute; right: 36px; top: 160px; max-width: 760px; background: #1e293b; color: #f1f5ff; font-size: 46px; font-weight: 600; line-height: 1.3; padding: 30px 40px; border-radius: 34px 34px 10px 34px; }
+#chat .rta { position: absolute; left: 36px; top: 400px; width: 640px; background: #fff; border-radius: 34px 34px 34px 10px; padding: 30px 36px; }
+#chat .rta b { display: block; font-size: 36px; color: #0f172a; margin-bottom: 18px; }
+#chat .rta i { display: block; height: 18px; border-radius: 9px; background: #cbd5e1; margin-top: 16px; }
+#ejchat { top: 730px; right: 100px; }
+.ej { position: absolute; padding: 8px 20px; border-radius: 999px; background: #2a2540; color: var(--turquesa); font-family: Mono; font-weight: 700; font-size: 24px; letter-spacing: .12em; }
+/* clases */
+#clases { left: 80px; right: 80px; top: 760px; display: flex; flex-direction: column; gap: 26px; }
+.cl { display: flex; align-items: center; gap: 30px; height: 150px; border-radius: 28px; background: #16131f; border: 2px solid #2a2540; padding: 0 36px; }
+.cl .n { font-family: Mono; font-weight: 700; font-size: 34px; color: var(--turquesa); width: 70px; }
+.cl .e { font-size: 40px; font-weight: 600; flex: 1; }
+.cl .ok { width: 64px; height: 64px; border-radius: 50%; background: var(--violeta); display: flex; align-items: center; justify-content: center; flex: none; }
+.cl .ok svg { width: 34px; height: 34px; }
+/* mail */
+.ico { width: 300px; height: 300px; border-radius: 50px; background: #221c38; display: flex; align-items: center; justify-content: center; margin-bottom: 80px; position: relative; }
+.ico svg { width: 190px; height: 190px; position: absolute; }
+.m1 { font-family: Mono; font-weight: 700; font-size: 72px; line-height: 1.15; color: var(--gris); }
+.m2 { font-family: Mono; font-weight: 700; font-size: 82px; line-height: 1.12; margin-top: 26px; }
+.lema1 { font-family: Mono; font-weight: 700; font-size: 76px; line-height: 1.15; color: var(--gris); }
+.lema2 { font-family: Mono; font-weight: 700; font-size: 84px; line-height: 1.12; margin-top: 30px; }
+.cta1 { font-family: Inter; font-weight: 700; font-size: 72px; line-height: 1.15; color: var(--lila); }
+.cta2 { font-weight: 600; font-size: 56px; margin-top: 30px; }
+.cta3 { margin-top: 60px; font-weight: 700; font-size: 60px; padding: 26px 64px; border-radius: 999px; background: var(--violeta); color: #fff; }
+.lineas { font-family: Mono; font-size: 30px; letter-spacing: .28em; color: var(--lila); }
+.nombre { font-family: Mono; font-weight: 700; font-size: 104px; line-height: 1.05; margin-top: 40px; }
+.acad2 { font-family: Mono; font-size: 40px; letter-spacing: .5em; color: var(--violeta); margin-top: 18px; padding-left: .5em; }
+.rol { font-size: 38px; color: var(--gris); margin-top: 54px; }
+.web { margin-top: 70px; font-family: Mono; font-weight: 700; font-size: 44px; padding: 26px 54px; border-radius: 60px; background: var(--violeta); color: #fff; }
+.raya { width: 120px; height: 6px; background: var(--turquesa); margin-top: 50px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<canvas id="fondo" class="abs" width="1080" height="1920"></canvas>
+<div id="marca" class="abs"><span class="logo"><i></i><i></i><i></i><i></i></span><span>david español<small>ACADEMIA</small></span></div>
+
+<div class="abs centro">
+  <div class="burb" id="g1">“No soy programador.”</div>
+  <div class="sello" id="g2">No hace falta.</div>
+</div>
+
+<div class="abs rotulo" id="r1"><div class="kick">EN LA ACADEMIA</div><h2>No escribís código. Le pedís a Claude <em>en español.</em></h2></div>
+<div id="codigo" class="abs">def presupuesto(items):<br>&nbsp;&nbsp;total = sum(i.precio for i in items)<br>&nbsp;&nbsp;return {"total": total}<div class="tacha" id="tacha"></div></div>
+<div id="chat" class="abs"><div class="bar"><i></i>Claude</div>
+  <div class="msg" id="msg"></div>
+  <div class="rta" id="rta"><b>Presupuesto · Cocina</b><i style="width:90%"></i><i style="width:75%"></i><i style="width:82%"></i><i style="width:55%"></i></div>
+</div>
+<div class="ej" id="ejchat">EJEMPLO</div>
+
+<div class="abs rotulo" id="r2"><div class="kick">INICIOS DE CLAUDE</div><h2>Cada clase termina en <em>algo que usás.</em></h2></div>
+<div id="clases" class="abs"></div>
+
+<div class="abs centro" id="mail">
+  <div class="ico"><svg id="icm" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+    <svg id="icc" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></div>
+  <div class="m1" id="m1">Si sabés escribir un mail,</div>
+  <div class="m2" id="m2">sabés pedirle a <em>Claude.</em></div>
+</div>
+
+<div class="abs centro">
+  <div class="lema1" id="l1">No necesitás programar.</div>
+  <div class="lema2" id="l2">Necesitás saber <em>qué querés llevarte.</em></div>
+</div>
+
+<div class="abs centro">
+  <div class="cta1" id="k1">Empezá con Inicios de Claude</div>
+  <div class="cta2" id="k2">Gratis con tu cuenta</div>
+  <div class="cta3" id="k3">Link en la bio</div>
+</div>
+
+<div class="abs centro">
+  <div class="lineas" id="c1">SOFTWARE · DATA · AUTOMATION</div>
+  <div class="nombre" id="c2">David Español</div>
+  <div class="acad2" id="c3">ACADEMIA</div>
+  <div class="raya" id="c4"></div>
+  <div class="rol" id="c5">Aprendé a trabajar con IA</div>
+  <div class="web" id="c6">davidespanol.com</div>
+</div>
+
+<script>
+const DURATION = 34;
+window.DURATION = DURATION;
+const $ = (id) => document.getElementById(id);
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const prog = (t, a, b) => clamp01((t - a) / (b - a));
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeInOut = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeBack = (x) => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const vida = (t, a, b, d = .45) => Math.min(easeOut(prog(t, a, a + d)), 1 - easeInOut(prog(t, b, b + d)));
+const show = (el, k, dy = 40, extra = '') => {
+  el.style.opacity = k;
+  el.style.transform = `translateY(${(1 - k) * dy}px) ${extra}`;
+  el.style.visibility = k <= 0.001 ? 'hidden' : 'visible';
+};
+const pop = (el, t, a, fin, extra = '') => { const k = prog(t, a, a + 0.45); show(el, Math.min(k > 0 ? 1 : 0, 1 - easeInOut(prog(t, fin, fin + .45))), 0, `scale(${k > 0 ? easeBack(k) : 0}) ${extra}`); };
+
+// Línea de tiempo (segundos)
+const T = { chat: 3.5, clases: 9.0, mail: 17.0, lema: 22.0, cta: 26.0, cierre: 30.0 };
+
+const check = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+// Entregables reales de Inicios de Claude (tabla lecciones del campus)
+const CLASES = ['Tu cuenta lista y tu primer pedido', 'Tu fórmula para pedir', 'Un documento real resuelto', 'Tu primer proyecto armado'];
+$('clases').innerHTML = CLASES.map((x, i) => `<div class="cl"><div class="n">0${i + 1}</div><div class="e">${x}</div><div class="ok">${check}</div></div>`).join('');
+const clEls = [...document.querySelectorAll('.cl')];
+const PEDIDO = 'Armame un presupuesto con este audio.';
+
+// ---------- fondo (igual al reel de la academia) ----------
+const fctx = $('fondo').getContext('2d');
+const azar = (s) => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let x = Math.imul(s ^ s >>> 15, 1 | s); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
+const r = azar(37);
+const PUNTOS = Array.from({ length: 70 }, () => ({ x: r() * 1080, y: r() * 1920, v: 10 + r() * 30, s: 1.5 + r() * 2.5, c: r() < .5 ? '139,92,246' : '34,211,238', a: .15 + r() * .35 }));
+const fondo = (t) => {
+  fctx.fillStyle = '#0c0a14'; fctx.fillRect(0, 0, 1080, 1920);
+  const gx = 540 + Math.sin(t * .3) * 160, gy = 900 + Math.cos(t * .23) * 260;
+  let g = fctx.createRadialGradient(gx, gy, 0, gx, gy, 900);
+  g.addColorStop(0, 'rgba(139,92,246,.22)'); g.addColorStop(1, 'rgba(139,92,246,0)');
+  fctx.fillStyle = g; fctx.fillRect(0, 0, 1080, 1920);
+  g = fctx.createRadialGradient(1000, 1800, 0, 1000, 1800, 700);
+  g.addColorStop(0, 'rgba(34,211,238,.12)'); g.addColorStop(1, 'rgba(34,211,238,0)');
+  fctx.fillStyle = g; fctx.fillRect(0, 0, 1080, 1920);
+  fctx.strokeStyle = 'rgba(255,255,255,.035)'; fctx.lineWidth = 1;
+  const off = (t * 12) % 60;
+  for (let x = 0; x <= 1080; x += 60) { fctx.beginPath(); fctx.moveTo(x + .5, 0); fctx.lineTo(x + .5, 1920); fctx.stroke(); }
+  for (let y = -60; y <= 1920; y += 60) { fctx.beginPath(); fctx.moveTo(0, y + off + .5); fctx.lineTo(1080, y + off + .5); fctx.stroke(); }
+  for (const p of PUNTOS) {
+    const y = ((p.y - t * p.v) % 1920 + 1920) % 1920;
+    fctx.fillStyle = `rgba(${p.c},${p.a})`; fctx.beginPath(); fctx.arc(p.x, y, p.s, 0, 7); fctx.fill();
+  }
+};
+
+
+// ---------- cuadro ----------
+window.renderFrame = (t) => {
+  fondo(t);
+  show($('marca'), vida(t, 0.2, T.cierre - 0.6), 0);
+
+  // gancho: la objeción y el sello
+  const fin0 = T.chat - 0.35;
+  show($('g1'), vida(t, 0.1, fin0), 40);
+  pop($('g2'), t, 1.5, fin0, 'rotate(-6deg)');
+
+  // código que se tacha y chat en español
+  show($('r1'), vida(t, T.chat + 0.1, T.clases - 0.35));
+  show($('codigo'), vida(t, T.chat + 0.3, T.chat + 1.6, 0.35), 30);
+  $('tacha').style.width = `${easeOut(prog(t, T.chat + 0.9, T.chat + 1.3)) * 800}px`;
+  show($('chat'), vida(t, T.chat + 1.8, T.clases - 0.4, 0.5), 50);
+  show($('ejchat'), vida(t, T.chat + 2.2, T.clases - 0.4), 0);
+  const n = Math.floor(PEDIDO.length * prog(t, T.chat + 2.3, T.chat + 3.5));
+  $('msg').textContent = PEDIDO.slice(0, n) || ' ';
+  $('msg').style.visibility = n > 0 ? 'visible' : 'hidden';
+  show($('rta'), vida(t, T.chat + 4.0, 99, 0.4), 30);
+
+  // 4 clases, cada una con su entregable
+  show($('r2'), vida(t, T.clases + 0.1, T.mail - 0.35));
+  clEls.forEach((el, i) => {
+    const a = T.clases + 0.8 + i * 0.9;
+    const k = Math.min(easeOut(prog(t, a, a + 0.45)), 1 - easeInOut(prog(t, T.mail - 0.5 + i * 0.05, T.mail - 0.05 + i * 0.05)));
+    el.style.opacity = k; el.style.visibility = k <= 0.001 ? 'hidden' : 'visible';
+    el.style.transform = `translateX(${(1 - k) * 120}px)`;
+    const kc = prog(t, a + 0.4, a + 0.75), ok = el.querySelector('.ok');
+    ok.style.transform = `scale(${kc > 0 ? easeBack(kc) : 0})`;
+    el.style.borderColor = kc > 0.5 ? 'rgba(139,92,246,.8)' : '#2a2540';
+  });
+
+  // si sabés escribir un mail: el sobre se convierte en chat
+  show($('mail'), vida(t, T.mail + 0.1, T.lema - 0.4), 30);
+  const km = easeInOut(prog(t, T.mail + 1.6, T.mail + 2.2));
+  $('icm').style.opacity = 1 - km; $('icm').style.transform = `scale(${1 - 0.3 * km})`;
+  $('icc').style.opacity = km; $('icc').style.transform = `scale(${0.7 + 0.3 * km})`;
+  show($('m1'), vida(t, T.mail + 0.3, T.lema - 0.4));
+  show($('m2'), vida(t, T.mail + 1.6, T.lema - 0.4));
+
+  // lema
+  show($('l1'), vida(t, T.lema + 0.1, T.cta - 0.4));
+  show($('l2'), vida(t, T.lema + 0.8, T.cta - 0.4));
+
+  // llamado a Inicios
+  show($('k1'), vida(t, T.cta + 0.1, T.cierre - 0.4));
+  show($('k2'), vida(t, T.cta + 0.6, T.cierre - 0.4));
+  pop($('k3'), t, T.cta + 1.0, T.cierre - 0.4);
+
+  // cierre con la marca
+  ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'].forEach((id, i) => show($(id), vida(t, T.cierre + 0.2 + i * 0.22, 99), 40, id === 'c6' ? `scale(${0.9 + 0.1 * easeBack(prog(t, T.cierre + 1.3, T.cierre + 1.75))})` : ''));
+};
+
+const fuentes = ['400 20px Inter', '600 20px Inter', '700 20px Inter', '400 20px Mono', '700 20px Mono'].map((f) => document.fonts.load(f));
+Promise.all(fuentes).then(() => {
+  window.READY = true;
+  if (!new URLSearchParams(location.search).has('capture')) {
+    const t0 = performance.now();
+    const loop = () => { window.renderFrame(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+    loop();
+  }
+});
+</script>
+</body>
+</html>

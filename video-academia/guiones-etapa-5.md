@@ -2,7 +2,11 @@
 
 > Sin fechas, sin precios y sin Meta Business: los llamados van a «link en la bio». Estética de la academia (texto animado, fondo violeta), sin grabación ni foto. Los entregables nombrados son los cargados en el campus; las tareas de ejemplo se marcan «Ejemplo».
 
-## Idea 13 · «No soy programador» (34 s) · guion para aprobar
+## Idea 13 · «No soy programador» (34 s) · producido
+
+`video-academia/out/reel-no-soy-programador.mp4` · página `video-academia/programador.html` · efectos `video-academia/audio/efectos-programador.txt` · `node render.mjs --video programador`
+
+Agregado en producción: antes del chat aparece un bloque de código que se tacha en rojo, para mostrar lo que no vas a escribir.
 
 **Gancho:** «“No soy programador.” Perfecto: no hace falta.»
 **Lema:** «No necesitás programar. Necesitás saber qué querés llevarte.»
